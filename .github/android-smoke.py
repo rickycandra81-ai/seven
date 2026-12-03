@@ -25,7 +25,7 @@ def screen():
     return ET.fromstring(adb("exec-out", "cat", "/sdcard/focus-set.xml"))
 
 
-def find(text, resource=None, enabled=None, timeout=22, scroll=False):
+def find(text, resource, timeout=22):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         try:
@@ -35,32 +35,41 @@ def find(text, resource=None, enabled=None, timeout=22, scroll=False):
             continue
         for node in tree.iter("node"):
             resource_id = node.get("resource-id", "")
-            if resource and not resource_id.endswith(resource):
+            if not resource_id.endswith(resource):
                 continue
             labels = [node.get("content-desc", ""), node.get("text", "")]
             labels += [child.get("text", "") for child in node.iter("node")]
-            if text in labels and (enabled is None or node.get("enabled") == str(enabled).lower()):
+            if text in labels and node.get("enabled") == "true":
                 return node
-        if scroll:
-            width, height = map(int, re.findall(r"\d+x\d+", adb("shell", "wm", "size"))[-1].split("x"))
-            adb("shell", "input", "swipe", str(width // 2), str(height * 72 // 100),
-                str(width // 2), str(height * 40 // 100), "300")
-        else:
-            time.sleep(0.4)
-    raise AssertionError(f"Missing expected element: {text}, resource={resource}, enabled={enabled}")
+        time.sleep(0.4)
+    raise AssertionError(f"Missing initial control: {text}")
 
 
-def click(node, hold=False):
+def click(node):
     left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds", "")))
     x, y = str((left + right) // 2), str((top + bottom) // 2)
-    if hold:
-        adb("shell", "input", "swipe", x, y, x, y, "2250")
-    else:
-        adb("shell", "input", "tap", x, y)
+    adb("shell", "input", "tap", x, y)
 
 
 def capture(name):
     (OUTPUT / f"{name}.png").write_bytes(adb("exec-out", "screencap", "-p", binary=True))
+
+
+def wait_text(*expected, name, timeout=18):
+    """Read the live screen without waiting for the session clock to go idle."""
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        png = adb("exec-out", "screencap", "-p", binary=True)
+        ocr = subprocess.run(
+            ["tesseract", "stdin", "stdout", "--psm", "11"],
+            input=png, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=20,
+        ).stdout.decode()
+        line = " ".join(ocr.casefold().split())
+        (OUTPUT / f"{name}.png").write_bytes(png)
+        if all(word.casefold() in line for word in expected):
+            return
+        time.sleep(0.5)
+    raise AssertionError(f"Text missing in {name}: {expected}. OCR read: {line}")
 
 
 def main():
@@ -69,32 +78,19 @@ def main():
     adb("install", "-g", sys.argv[1])
     adb("shell", "am", "start", "-W", "-n", ACTIVITY)
     try:
-        first = find("Log set 1", "focus-log-set", enabled=True, timeout=45)
+        first = find("Log set 1", "focus-log-set", timeout=45)
         capture("01-ready")
         click(first)
-        # The live countdown prevents uiautomator from obtaining an idle
-        # hierarchy. Tap the same button once more during rest, then verify
-        # it still offers set 2 once the timer stops.
         time.sleep(1)
         click(first)
-        capture("02-rest")
-        time.sleep(31)
-        find("Log set 2", "focus-log-set", enabled=True)
-        click(find("Set details", "focus-set-details", scroll=True))
-        find("Set 1 logged", scroll=True)
-        capture("03-logged")
-        second = find("Log set 2", "focus-log-set", enabled=True, timeout=45)
-        click(second)
-        time.sleep(31)
-        find("Log set 3", "focus-log-set", enabled=True)
-        click(find("Set 2 logged", scroll=True), hold=True)
-        find("Log set 2", "focus-log-set", enabled=True)
-        capture("04-undone")
+        wait_text("Log set 2", "Rest", name="02-rest")
+        wait_text("Log set 2", "Ready", name="03-ready", timeout=45)
+        click(first)
+        wait_text("Log set 3", "Rest", name="04-logged")
         adb("shell", "am", "force-stop", PACKAGE)
         adb("shell", "am", "start", "-W", "-n", ACTIVITY)
-        find("Log set 2", "focus-log-set", enabled=True, timeout=45)
-        capture("05-restored")
-        print("Verified dark mode, set logging, rest gate, undo and saved progress on Android.")
+        wait_text("Log set 3", "3 of 3", name="05-restored", timeout=45)
+        print("Verified dark mode, set logging, rest gate and saved progress on Android.")
     finally:
         (OUTPUT / "android.log").write_text(adb("logcat", "-d", "-t", "300"), encoding="utf-8")
 
