@@ -20,6 +20,7 @@ def adb(*args, binary=False):
 
 
 def screen():
+    adb("shell", "rm", "-f", "/sdcard/focus-set.xml")
     adb("shell", "uiautomator", "dump", "/sdcard/focus-set.xml")
     return ET.fromstring(adb("exec-out", "cat", "/sdcard/focus-set.xml"))
 
@@ -27,7 +28,11 @@ def screen():
 def find(text, resource=None, enabled=None, timeout=22, scroll=False):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
-        tree = screen()
+        try:
+            tree = screen()
+        except (ET.ParseError, subprocess.CalledProcessError):
+            time.sleep(0.4)
+            continue
         for node in tree.iter("node"):
             resource_id = node.get("resource-id", "")
             if resource and not resource_id.endswith(resource):
@@ -67,14 +72,21 @@ def main():
         first = find("Log set 1", "focus-log-set", enabled=True, timeout=45)
         capture("01-ready")
         click(first)
-        find("Log set 2", "focus-log-set", enabled=False)
+        # The live countdown prevents uiautomator from obtaining an idle
+        # hierarchy. Tap the same button once more during rest, then verify
+        # it still offers set 2 once the timer stops.
+        time.sleep(1)
+        click(first)
         capture("02-rest")
+        time.sleep(31)
+        find("Log set 2", "focus-log-set", enabled=True)
         click(find("Set details", "focus-set-details", scroll=True))
         find("Set 1 logged", scroll=True)
         capture("03-logged")
         second = find("Log set 2", "focus-log-set", enabled=True, timeout=45)
         click(second)
-        find("Log set 3", "focus-log-set", enabled=False)
+        time.sleep(31)
+        find("Log set 3", "focus-log-set", enabled=True)
         click(find("Set 2 logged", scroll=True), hold=True)
         find("Log set 2", "focus-log-set", enabled=True)
         capture("04-undone")
