@@ -110,11 +110,12 @@ jobs:
             if printf '%s\n' "$CHANGED" | grep -Ev '^($|\.github/android-smoke\.py$|\.github/workflows/android\.yml$)'; then
               echo "The application source differs from the archived APK"; exit 1
             fi
-            gh run download "$PREVIEW_RUN" --pattern 'seven-*-build*.apk'
-            OUT=$(find . -maxdepth 2 -type f -name 'seven-*-build*.apk' -print)
+            DOWNLOAD=$(mktemp -d)
+            gh run download "$PREVIEW_RUN" --pattern 'seven-*-build*.apk' --dir "$DOWNLOAD"
+            OUT=$(find "$DOWNLOAD" -maxdepth 2 -type f -name 'seven-*-build*.apk' -print)
             test "$(printf '%s\n' "$OUT" | wc -l)" -eq 1
             test -f "$OUT"
-            if [ "$OUT" != "./$(basename "$OUT")" ]; then mv "$OUT" .; fi
+            mv "$OUT" .
             echo "name=$(basename "$OUT")" >> "$GITHUB_OUTPUT"
             exit 0
           fi
