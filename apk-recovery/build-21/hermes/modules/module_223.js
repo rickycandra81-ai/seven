@@ -1,0 +1,37 @@
+// Module ID: 223
+// Function ID: 3108
+// Dependencies: []
+
+// Module 223
+function queueMicrotask(fn) {
+  let resolved;
+  if (arguments.length < 1) {
+    const _TypeError2 = TypeError;
+    const prototype2 = TypeError.prototype;
+    const self3 = this;
+    const self4 = this;
+    const typeError = new TypeError("queueMicrotask must be called with at least one argument (a function to call)");
+    throw typeError;
+  } else if (typeof fn !== "function") {
+    const _TypeError = TypeError;
+    const self = this;
+    const self2 = this;
+    const typeError1 = new TypeError("The argument to queueMicrotask must be a function.");
+    throw typeError1;
+  } else {
+    let promise = resolved;
+    if (!promise) {
+      resolved = Promise.resolve();
+      promise = resolved;
+    }
+    const nextPromise = promise.then(fn);
+    nextPromise.catch((error) => {
+      let closure_0 = error;
+      return setTimeout(() => {
+        throw closure_0;
+      }, 0);
+    });
+  }
+}
+
+export default queueMicrotask;

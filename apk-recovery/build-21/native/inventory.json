@@ -1,0 +1,1158 @@
+[
+  {
+    "path": "lib/arm64-v8a/libanimation-decoder-gif.so",
+    "machine": "EM_AARCH64",
+    "sha256": "1a36faccdc2df2d03b399bd20113768f04fe5f9c873c32974d89e588f63b6933",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x1c240",
+        "bytes": 139512
+      },
+      {
+        "name": ".plt",
+        "address": "0x3e340",
+        "bytes": 1520
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libappmodules.so",
+    "machine": "EM_AARCH64",
+    "sha256": "77b1be7de55f6efc00b03aafd873eddaf8a90dba0c3192b6b97f56d8f1f0e176",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x83880",
+        "bytes": 246388
+      },
+      {
+        "name": ".plt",
+        "address": "0xbfb00",
+        "bytes": 4544
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libavif_android.so",
+    "machine": "EM_AARCH64",
+    "sha256": "278211a4aa0fe5034aef8ef9717736242b3b6868708dcd1e1b6d941c5f05150c",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x32ed0",
+        "bytes": 669840
+      },
+      {
+        "name": ".plt",
+        "address": "0xd6760",
+        "bytes": 1200
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libc++_shared.so",
+    "machine": "EM_AARCH64",
+    "sha256": "3e852764502d06e0cf1080d532ae7c608b7649d946a3a9d7e84e3d4b7d683214",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x9ecb0",
+        "bytes": 604680
+      },
+      {
+        "name": ".plt",
+        "address": "0x1326c0",
+        "bytes": 11312
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libexpo-modules-core.so",
+    "machine": "EM_AARCH64",
+    "sha256": "bbbb926923656079a49e17d216121bba77eddb4cda4b3b670aac50f5ace91de6",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0xbbc30",
+        "bytes": 510724
+      },
+      {
+        "name": ".plt",
+        "address": "0x138740",
+        "bytes": 15616
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libfbjni.so",
+    "machine": "EM_AARCH64",
+    "sha256": "a9e35ba55d3f956920281f519385f8a72475ee24819799cb08375fdd4cce2b22",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x169b0",
+        "bytes": 75292
+      },
+      {
+        "name": ".plt",
+        "address": "0x28fd0",
+        "bytes": 3264
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libgifimage.so",
+    "machine": "EM_AARCH64",
+    "sha256": "9f605249728da7091569772a38a4dde298ed48e1e73fed3da0e4b662ef38715c",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x20070",
+        "bytes": 165320
+      },
+      {
+        "name": ".plt",
+        "address": "0x48640",
+        "bytes": 2096
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libhermes.so",
+    "machine": "EM_AARCH64",
+    "sha256": "5705c7e2cf51fcd3befa825ae2a6717524037b368cdac005a7a63c4a92ef4467",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x994e0",
+        "bytes": 1468768
+      },
+      {
+        "name": ".plt",
+        "address": "0x1ffe40",
+        "bytes": 3248
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libhermestooling.so",
+    "machine": "EM_AARCH64",
+    "sha256": "142247a46e46a9c2b07397b2b69fff61ffe9f635da3c42308d214b134ad73e31",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x11a50",
+        "bytes": 55280
+      },
+      {
+        "name": ".plt",
+        "address": "0x1f240",
+        "bytes": 1680
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libimagepipeline.so",
+    "machine": "EM_AARCH64",
+    "sha256": "1b377992e4256fa9398ec057722f84a359c7d588e570c8a41f51d930c19ece7d",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0xef4",
+        "bytes": 1948
+      },
+      {
+        "name": ".plt",
+        "address": "0x1690",
+        "bytes": 176
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libjsi.so",
+    "machine": "EM_AARCH64",
+    "sha256": "4473c47c5bd25e2856b6b13f756e39abb299b1c19954830f6efbf13b6b6cf0b4",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x26670",
+        "bytes": 218116
+      },
+      {
+        "name": ".plt",
+        "address": "0x5ba80",
+        "bytes": 3760
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libnative-filters.so",
+    "machine": "EM_AARCH64",
+    "sha256": "4294b57460e70a6351ce7ae2733a79c088c907dfa54673a657227ec5bb669594",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x18c0",
+        "bytes": 14412
+      },
+      {
+        "name": ".plt",
+        "address": "0x5110",
+        "bytes": 208
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libnative-imagetranscoder.so",
+    "machine": "EM_AARCH64",
+    "sha256": "2aed28298a25afd52ac670cf9682398c6c7ba42a57195c01efd565e7ddfe17ca",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x24850",
+        "bytes": 414072
+      },
+      {
+        "name": ".plt",
+        "address": "0x899d0",
+        "bytes": 1504
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libreact_codegen_rnsvg.so",
+    "machine": "EM_AARCH64",
+    "sha256": "5d374620ebfc4c0962f0359678777d672f943d335817982150a62829cefc5191",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x40b40",
+        "bytes": 405732
+      },
+      {
+        "name": ".plt",
+        "address": "0xa3c30",
+        "bytes": 5600
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libreact_codegen_safeareacontext.so",
+    "machine": "EM_AARCH64",
+    "sha256": "4a55c38e55a317ca7d28b45f5768c4353bada56e0867688156c7bb1b2c1c9a3c",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x14310",
+        "bytes": 66964
+      },
+      {
+        "name": ".plt",
+        "address": "0x248b0",
+        "bytes": 2416
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libreactnative.so",
+    "machine": "EM_AARCH64",
+    "sha256": "8fd69e877877a85f768190343e587a5a0238246c2903c4063be9fc05b7c705b7",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x25cde0",
+        "bytes": 3225500
+      },
+      {
+        "name": ".plt",
+        "address": "0x570580",
+        "bytes": 21808
+      }
+    ]
+  },
+  {
+    "path": "lib/arm64-v8a/libstatic-webp.so",
+    "machine": "EM_AARCH64",
+    "sha256": "f3e5f9ab4f93f2a0a057285a2de9c93ba0ab59c76c22874d0356493ce283c4c7",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x231d0",
+        "bytes": 336408
+      },
+      {
+        "name": ".plt",
+        "address": "0x753f0",
+        "bytes": 1856
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libanimation-decoder-gif.so",
+    "machine": "EM_ARM",
+    "sha256": "750f811d54bd64e2f1e307de7162caaf05c89a111a1d785e6e3312b2d9aa03a2",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0xd9f4",
+        "bytes": 94432
+      },
+      {
+        "name": ".plt",
+        "address": "0x24ae0",
+        "bytes": 1440
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libappmodules.so",
+    "machine": "EM_ARM",
+    "sha256": "365c9defb78f82ffccfe81f775d8df3ef07ea3996ff80c70ab73b1eb168b84c2",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x638a0",
+        "bytes": 176792
+      },
+      {
+        "name": ".plt",
+        "address": "0x8eb40",
+        "bytes": 4368
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libavif_android.so",
+    "machine": "EM_ARM",
+    "sha256": "83d0a97055eece4ee47a340504eae7cf8185522f64b0353507839ebf59da8946",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x1d480",
+        "bytes": 558916
+      },
+      {
+        "name": ".plt",
+        "address": "0xa5bd0",
+        "bytes": 1216
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libc++_shared.so",
+    "machine": "EM_ARM",
+    "sha256": "84e7d99b7b6df960b37c28e43808cc5c2c62d1bb9449e27683fc53309dea5b6c",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x6a620",
+        "bytes": 411396
+      },
+      {
+        "name": ".plt",
+        "address": "0xced30",
+        "bytes": 7600
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libexpo-modules-core.so",
+    "machine": "EM_ARM",
+    "sha256": "60c5dd34d65499862eceebe92f4c9b76c8317a013fb3a740a41676a4c9a71157",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x88fb0",
+        "bytes": 349276
+      },
+      {
+        "name": ".plt",
+        "address": "0xde410",
+        "bytes": 15552
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libfbjni.so",
+    "machine": "EM_ARM",
+    "sha256": "6739b4db111283fe0a86a3a5fdd80efe5d963355dd161b95ec179f01cc9685d5",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0xf8e8",
+        "bytes": 49204
+      },
+      {
+        "name": ".plt",
+        "address": "0x1b920",
+        "bytes": 3168
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libgifimage.so",
+    "machine": "EM_ARM",
+    "sha256": "0a10e184300cfbc64a770f872ddbd9c5185fa10f26d960ddc809f2fdb39dedc3",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0xf668",
+        "bytes": 108436
+      },
+      {
+        "name": ".plt",
+        "address": "0x29e00",
+        "bytes": 2176
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libhermes.so",
+    "machine": "EM_ARM",
+    "sha256": "a6dbdce33340f793b38205a70d0a9ceda09bdbc57ef5b60b03ffaf7190c03407",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x51f48",
+        "bytes": 1121316
+      },
+      {
+        "name": ".plt",
+        "address": "0x163b70",
+        "bytes": 3152
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libhermestooling.so",
+    "machine": "EM_ARM",
+    "sha256": "38f38a8cb68d787a1b0fc5e36b6966d08f5c6613f3bb375e04195a96cd266d02",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0xa428",
+        "bytes": 26148
+      },
+      {
+        "name": ".plt",
+        "address": "0x10a50",
+        "bytes": 1504
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libimagepipeline.so",
+    "machine": "EM_ARM",
+    "sha256": "0fb5021bcf1cbb6c10630732560bb80bad7187c8b8391e6c001b3f892fa613d5",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x9b4",
+        "bytes": 1220
+      },
+      {
+        "name": ".plt",
+        "address": "0xe80",
+        "bytes": 176
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libjsi.so",
+    "machine": "EM_ARM",
+    "sha256": "a9acff536e223e78f1965ff76de1b37b742c78821fd0b5f5ec429b0b15e96c7c",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x19f90",
+        "bytes": 159228
+      },
+      {
+        "name": ".plt",
+        "address": "0x40d90",
+        "bytes": 3744
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libnative-filters.so",
+    "machine": "EM_ARM",
+    "sha256": "fb3d55facc8dfdc856441015c2a8d803b10b6c3cf09524c4f04562cec186a62e",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x1010",
+        "bytes": 6288
+      },
+      {
+        "name": ".plt",
+        "address": "0x28a0",
+        "bytes": 224
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libnative-imagetranscoder.so",
+    "machine": "EM_ARM",
+    "sha256": "40905f1c50315f66362a8e10e2ac19d1df62c3f1800bc2ee639047d09c9f1bd9",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x11088",
+        "bytes": 259328
+      },
+      {
+        "name": ".plt",
+        "address": "0x50590",
+        "bytes": 1424
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libreact_codegen_rnsvg.so",
+    "machine": "EM_ARM",
+    "sha256": "d227f3bb1254adeae947316b59cf0b6a4a92706a2c017cd844d6104c73b54517",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x2d2d0",
+        "bytes": 296288
+      },
+      {
+        "name": ".plt",
+        "address": "0x75830",
+        "bytes": 5504
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libreact_codegen_safeareacontext.so",
+    "machine": "EM_ARM",
+    "sha256": "7797e815515269e614bd6dce6db140b7442573a306ef1b470f67aa343616f277",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0xd720",
+        "bytes": 36836
+      },
+      {
+        "name": ".plt",
+        "address": "0x16710",
+        "bytes": 2272
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libreactnative.so",
+    "machine": "EM_ARM",
+    "sha256": "acaa8623426e6c345d0ecda57fb23afe8727c1f80d0f0080b6645f7346922559",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x19b940",
+        "bytes": 2389368
+      },
+      {
+        "name": ".plt",
+        "address": "0x3e2ec0",
+        "bytes": 21616
+      }
+    ]
+  },
+  {
+    "path": "lib/armeabi-v7a/libstatic-webp.so",
+    "machine": "EM_ARM",
+    "sha256": "2f2293b5ff51c39de312cd44ded89a116b3908c9fa0f3cb405727957c6a5992f",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x108d0",
+        "bytes": 287584
+      },
+      {
+        "name": ".plt",
+        "address": "0x56c30",
+        "bytes": 1856
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libanimation-decoder-gif.so",
+    "machine": "EM_386",
+    "sha256": "520a7dab587fef0bc30f83338d5c6ff787a5824f034eea276723f9c02b5073b7",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x17940",
+        "bytes": 132787
+      },
+      {
+        "name": ".plt",
+        "address": "0x38000",
+        "bytes": 1424
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libappmodules.so",
+    "machine": "EM_386",
+    "sha256": "3d37c0838c4b18a915956b4b4e1fb7fee7fb5e019465bff46b0303efa2664a09",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x76950",
+        "bytes": 303299
+      },
+      {
+        "name": ".plt",
+        "address": "0xc0a20",
+        "bytes": 4416
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libavif_android.so",
+    "machine": "EM_386",
+    "sha256": "8400d6ae3b1feca6e0cc3eb3965568095c050a46dd571be4d18b1c04a13b9d93",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x30ef0",
+        "bytes": 1001152
+      },
+      {
+        "name": ".plt",
+        "address": "0x1255b0",
+        "bytes": 1008
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libc++_shared.so",
+    "machine": "EM_386",
+    "sha256": "3bd6a3c5d1baa1fac3bdd8452ccc403fd1b464b3f80eb9fa207df5ec2d565129",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x953f0",
+        "bytes": 618115
+      },
+      {
+        "name": ".plt",
+        "address": "0x12c280",
+        "bytes": 7472
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libexpo-modules-core.so",
+    "machine": "EM_386",
+    "sha256": "4cebfef1df065af69d9c653888878ffdeed362f6d29f68cdab31091da2244dc4",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0xaba60",
+        "bytes": 510403
+      },
+      {
+        "name": ".plt",
+        "address": "0x128430",
+        "bytes": 15744
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libfbjni.so",
+    "machine": "EM_386",
+    "sha256": "735533ea082fe331b293a947f5ac32556ea433c7db1d2fe76e4ac9a440917c65",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x13eb0",
+        "bytes": 78299
+      },
+      {
+        "name": ".plt",
+        "address": "0x27090",
+        "bytes": 3216
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libgifimage.so",
+    "machine": "EM_386",
+    "sha256": "a3b5f8f2266597e0d5e3c39edad357cbd0d45ce52c60e41eaaa915b290549ce4",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x1a740",
+        "bytes": 160419
+      },
+      {
+        "name": ".plt",
+        "address": "0x419f0",
+        "bytes": 2032
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libhermes.so",
+    "machine": "EM_386",
+    "sha256": "e453504708b8625dcb668c62536969b1c331dc9eb7a5e69f9628d7edeb3c25a4",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0xc4130",
+        "bytes": 1790191
+      },
+      {
+        "name": ".plt",
+        "address": "0x279220",
+        "bytes": 3200
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libhermestooling.so",
+    "machine": "EM_386",
+    "sha256": "2f9a72085e968c90a2bc7d72af8791ef036e15fa4b83fdde7fd127cde51715ae",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x10700",
+        "bytes": 58483
+      },
+      {
+        "name": ".plt",
+        "address": "0x1eb80",
+        "bytes": 1584
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libimagepipeline.so",
+    "machine": "EM_386",
+    "sha256": "afd22bf7e62e5d08c0ec17ff6c0a273bfc580052c89363c0cb5d72e98d3b4cf4",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0xb90",
+        "bytes": 2096
+      },
+      {
+        "name": ".plt",
+        "address": "0x13c0",
+        "bytes": 160
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libjsi.so",
+    "machine": "EM_386",
+    "sha256": "f03c0da377794c718eac895004f4b251e5c4482527600e08906cabc7c3303a47",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x242c0",
+        "bytes": 256467
+      },
+      {
+        "name": ".plt",
+        "address": "0x62ca0",
+        "bytes": 3792
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libnative-filters.so",
+    "machine": "EM_386",
+    "sha256": "6947adfed7f745e52408b11d83a3cf25072749c3336aa35c634928c6dcfa5da0",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x1300",
+        "bytes": 15154
+      },
+      {
+        "name": ".plt",
+        "address": "0x4e40",
+        "bytes": 208
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libnative-imagetranscoder.so",
+    "machine": "EM_386",
+    "sha256": "943c8757e57f59556027d460c0e86738d5969794db905febbe4926fd1d3fa663",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x3e510",
+        "bytes": 397923
+      },
+      {
+        "name": ".plt",
+        "address": "0x9f780",
+        "bytes": 1296
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libreact_codegen_rnsvg.so",
+    "machine": "EM_386",
+    "sha256": "f143538a301d4233ccd08a5aa73cd706a37ea725a1e15bb7ff1f7d404e7bc6be",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x54a10",
+        "bytes": 560019
+      },
+      {
+        "name": ".plt",
+        "address": "0xdd5b0",
+        "bytes": 5632
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libreact_codegen_safeareacontext.so",
+    "machine": "EM_386",
+    "sha256": "8e00b350a10bcb73d5523908335c7265d5fae34e1bfab4dfb82a55b681018db6",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x12bb0",
+        "bytes": 69827
+      },
+      {
+        "name": ".plt",
+        "address": "0x23c80",
+        "bytes": 2368
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libreactnative.so",
+    "machine": "EM_386",
+    "sha256": "b806e699dd41639ff62cc617980ca3c014c80fb7840cc7e0fc5b3b58259a7fae",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x256350",
+        "bytes": 3797647
+      },
+      {
+        "name": ".plt",
+        "address": "0x5f55e0",
+        "bytes": 21664
+      }
+    ]
+  },
+  {
+    "path": "lib/x86/libstatic-webp.so",
+    "machine": "EM_386",
+    "sha256": "13d57c0c1992ed870e4830bf932ae472f61adf23ff44540d60e68a5c458abfe1",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x1ffd0",
+        "bytes": 406899
+      },
+      {
+        "name": ".plt",
+        "address": "0x83550",
+        "bytes": 1776
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libanimation-decoder-gif.so",
+    "machine": "EM_X86_64",
+    "sha256": "ac33356aa5d6fc6d8c749e95192440a693f5095f1532e2405cc133fab78e493c",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x1b640",
+        "bytes": 128770
+      },
+      {
+        "name": ".plt",
+        "address": "0x3ad50",
+        "bytes": 1408
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libappmodules.so",
+    "machine": "EM_X86_64",
+    "sha256": "7d152761696e043c022a79340d68318c3e5f6002f3fc0d4ed7ceb3d5f242612f",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x826a0",
+        "bytes": 292802
+      },
+      {
+        "name": ".plt",
+        "address": "0xc9e70",
+        "bytes": 4496
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libavif_android.so",
+    "machine": "EM_X86_64",
+    "sha256": "d63e4fe8cba8992b28a4497b9a174c0549ed875ec4b28115ec7cf6c55136c5a4",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x3d720",
+        "bytes": 1621926
+      },
+      {
+        "name": ".plt",
+        "address": "0x1c96d0",
+        "bytes": 992
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libc++_shared.so",
+    "machine": "EM_X86_64",
+    "sha256": "0a2c7afa35b183fdd5a3cb20e2080ad54cbea06c2a4f0bc8f122cb7d1e9e0b9f",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x9c930",
+        "bytes": 576994
+      },
+      {
+        "name": ".plt",
+        "address": "0x129720",
+        "bytes": 7472
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libexpo-modules-core.so",
+    "machine": "EM_X86_64",
+    "sha256": "558d5afc62650bbd385ea5f8ce96c8420e833700ab96588971862caddbe3068f",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0xb7380",
+        "bytes": 490882
+      },
+      {
+        "name": ".plt",
+        "address": "0x12f110",
+        "bytes": 15728
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libfbjni.so",
+    "machine": "EM_X86_64",
+    "sha256": "a51410366a0394e05bc04052cfb237c70dcf7d4d53a56e1d00a041436cb0b653",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x15e50",
+        "bytes": 74210
+      },
+      {
+        "name": ".plt",
+        "address": "0x28040",
+        "bytes": 3216
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libgifimage.so",
+    "machine": "EM_X86_64",
+    "sha256": "20768d822119deee9beeccfd4340987976381587b519b630f5393fee4d731c1f",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x1f090",
+        "bytes": 153666
+      },
+      {
+        "name": ".plt",
+        "address": "0x448e0",
+        "bytes": 2016
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libhermes.so",
+    "machine": "EM_X86_64",
+    "sha256": "2e9e9d813b39822f60c9343b7a6df37e85ed07da297ade1f868117be73c5bd09",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x9d120",
+        "bytes": 1539309
+      },
+      {
+        "name": ".plt",
+        "address": "0x214e10",
+        "bytes": 3152
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libhermestooling.so",
+    "machine": "EM_X86_64",
+    "sha256": "af87414def343b2308cf176c619535490f4cdbd71db11519d54b0ba40c2b2936",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x11660",
+        "bytes": 53320
+      },
+      {
+        "name": ".plt",
+        "address": "0x1e6b0",
+        "bytes": 1584
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libimagepipeline.so",
+    "machine": "EM_X86_64",
+    "sha256": "2e596f4955f65abaa93c891b49eb58b5416581806a04bde0097cc369ae4dbfb3",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0xec0",
+        "bytes": 1684
+      },
+      {
+        "name": ".plt",
+        "address": "0x1560",
+        "bytes": 160
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libjsi.so",
+    "machine": "EM_X86_64",
+    "sha256": "7d73423333c32673b11963df6f65d9b6a0b6cd31596a84278c85bd6660529a8b",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x26490",
+        "bytes": 226022
+      },
+      {
+        "name": ".plt",
+        "address": "0x5d780",
+        "bytes": 3728
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libnative-filters.so",
+    "machine": "EM_X86_64",
+    "sha256": "1a5270f007dd4b2f0fc52ceac82e05143648ba9be59c2213a21cf61c84f1f5e5",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x1950",
+        "bytes": 21075
+      },
+      {
+        "name": ".plt",
+        "address": "0x6bb0",
+        "bytes": 192
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libnative-imagetranscoder.so",
+    "machine": "EM_X86_64",
+    "sha256": "f6b92ad7f1c30973f40704c46987504757c3d079c7f4ace6efc8b318dd9c22f3",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x43af0",
+        "bytes": 422930
+      },
+      {
+        "name": ".plt",
+        "address": "0xaaf10",
+        "bytes": 1280
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libreact_codegen_rnsvg.so",
+    "machine": "EM_X86_64",
+    "sha256": "acf54c0b4de064cd218934853ddad2007c76ff47750cf7e91623960ce5429f43",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x404e0",
+        "bytes": 495474
+      },
+      {
+        "name": ".plt",
+        "address": "0xb9460",
+        "bytes": 5520
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libreact_codegen_safeareacontext.so",
+    "machine": "EM_X86_64",
+    "sha256": "dd56fb363c9577d7ff523845ff906d0b0065aa018d45f2f2108aa6ccec928a5b",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x14150",
+        "bytes": 67778
+      },
+      {
+        "name": ".plt",
+        "address": "0x24a20",
+        "bytes": 2336
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libreactnative.so",
+    "machine": "EM_X86_64",
+    "sha256": "3a51379ec521d6f701bd9fb92d9af9f2b2450b496704a31b12f1caba84f4aa95",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x251060",
+        "bytes": 3519447
+      },
+      {
+        "name": ".plt",
+        "address": "0x5ac440",
+        "bytes": 21728
+      }
+    ]
+  },
+  {
+    "path": "lib/x86_64/libstatic-webp.so",
+    "machine": "EM_X86_64",
+    "sha256": "e7884cd18761b5ee54de98b9a3f4b9e4b0dea364c186e24ff9b740b29742562b",
+    "sections": [
+      {
+        "name": ".text",
+        "address": "0x250c0",
+        "bytes": 388290
+      },
+      {
+        "name": ".plt",
+        "address": "0x83d90",
+        "bytes": 1760
+      }
+    ]
+  }
+]

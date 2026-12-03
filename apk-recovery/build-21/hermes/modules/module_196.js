@@ -1,0 +1,81 @@
+// Module ID: 196
+// Function ID: 2848
+// Dependencies: [8, 9, 108, 109, 173, 167]
+// Exports: createDOMRectList
+
+// Module 196
+import _classCallCheck2 from "_classCallCheck" /* 8 */;
+import _createClass2 from "_createClass" /* 9 */;
+import _classPrivateFieldBase2 from "_classPrivateFieldBase" /* 108 */;
+import _classPrivateFieldKey2 from "_classPrivateFieldKey" /* 109 */;
+import module_173 from "module_173" /* 173 */;
+import module_167 from "module_167" /* 167 */;
+
+let obj = {
+  enumerable: true,
+  get() {
+    return closure_5;
+  }
+};
+let definePropertyResult1 = Object.defineProperty(exports, "default", obj);
+const _classCallCheck = _interopDefault(_classCallCheck2);
+const _createClass = _interopDefault(_createClass2);
+const _classPrivateFieldBase = _interopDefault(_classPrivateFieldBase2);
+const _classPrivateFieldKey = _interopDefault(_classPrivateFieldKey2);
+const field = _classPrivateFieldKey.default("length");
+const tmp3 = (() => {
+  class DOMRectList {
+    constructor(arg0) {
+      let length;
+      const self = this;
+      DOMRectList.default(this, DOMRectList);
+      Object.defineProperty(this, closure_1_4, { writable: true, value: undefined });
+      let num = 0;
+      if (0 < arg0.length) {
+        do {
+          let _Object = Object;
+          let obj = { value: arg0[num], enumerable: true, configurable: false, writable: false };
+          let definePropertyResult1 = Object.defineProperty(self, num, obj);
+          num = num + 1;
+          length = arg0.length;
+        } while (num < length);
+      }
+      _classPrivateFieldBase.default(self, closure_1_4)[closure_1_4] = arg0.length;
+    }
+  }
+  let obj = {
+    key: "length",
+    get() {
+      return _classPrivateFieldBase.default(this, closure_1_4)[closure_1_4];
+    }
+  };
+  const items = [obj, , ];
+  const entry = {
+    key: "item",
+    value: function item(arg0) {
+      const self = this;
+      if (arg0 >= 0) {
+        if (arg0 < _classPrivateFieldBase.default(self, closure_1_4)[closure_1_4]) {
+          return self[arg0];
+        }
+      }
+      return null;
+    }
+  };
+  items[1] = entry;
+  const entry1 = {
+    key: Symbol.iterator,
+    value() {
+      return module_173.createValueIterator(this);
+    }
+  };
+  items[2] = entry1;
+  return _createClass.default(DOMRectList, items);
+})();
+let closure_5 = tmp3;
+module_167.setPlatformObject(tmp3);
+
+export function createDOMRectList(arg0) {
+  const tmp = new closure_5(arg0);
+  return tmp;
+}

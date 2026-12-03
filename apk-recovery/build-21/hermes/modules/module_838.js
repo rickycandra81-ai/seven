@@ -1,0 +1,16 @@
+// Module ID: 838
+// Function ID: 9285
+// Dependencies: []
+
+// Module 838
+function extractPolyPoints(join) {
+  let str = join;
+  if (Array.isArray(join)) {
+    str = join.join(",");
+  }
+  const str3 = str.replace(/[^eE]-/, " -");
+  const parts = str3.split(/(?:\s+|\s*,\s*)/g);
+  return parts.join(" ");
+}
+
+export default extractPolyPoints;

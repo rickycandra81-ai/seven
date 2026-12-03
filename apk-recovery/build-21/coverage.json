@@ -1,0 +1,19 @@
+{
+  "apk_sha256": "74eb94ad12eeaef926cae141c763ec806b564fc242b99cdd937f9fa479aa9080",
+  "hermes_modules": 933,
+  "hermes_functions": 10084,
+  "jadx_java_files": 8391,
+  "jadx_resource_files": 837,
+  "dex_classes": {
+    "classes": 8663,
+    "classes2": 8633,
+    "classes3": 692
+  },
+  "native_libraries": 68,
+  "native_abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ]
+}
