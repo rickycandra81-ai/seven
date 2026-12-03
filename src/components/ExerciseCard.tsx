@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { breakdownFor, cnFor, cueFor } from '../content';
 import { CANON, DAYS, isPerSide } from '../data';
@@ -48,6 +48,8 @@ export function ExerciseCard({
   onTitleBottom?: (y: number) => void; // the move's big title, bottom edge, in card coordinates
 }) {
   const { state, actions } = useStore();
+  const [showTechnique, setShowTechnique] = useState(false);
+  const [showSets, setShowSets] = useState(false);
   // the title sits inside a block, so its card-relative bottom is the two layouts added up
   const titleParts = useRef({ block: -1, name: -1 });
   const reportTitle = (part: 'block' | 'name', v: number) => {
@@ -137,7 +139,7 @@ export function ExerciseCard({
         </View>
       )}
 
-      {hold && step ? (
+      {hold && step && (
         // a ladder step is a bundled illustration; key it so the step swap is instant
         <Image
           key={step[3]}
@@ -148,35 +150,27 @@ export function ExerciseCard({
           transition={0}
           accessibilityLabel={shownName}
         />
-      ) : (
-        <DemoImage name={shownName} />
       )}
 
-      <View style={{ gap: 7 }} onLayout={(ev) => reportTitle('block', ev.nativeEvent.layout.y)}>
-        <Text
-          style={styles.name}
-          onLayout={(ev) => reportTitle('name', ev.nativeEvent.layout.y + ev.nativeEvent.layout.height)}
-        >
-          {shownName}
-        </Text>
-        {!!cn && <Text style={styles.mandarin}>{`${cn[0]} · ${cn[1]}`}</Text>}
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 2 }}>
+      <View style={styles.focusHeading} onLayout={(ev) => reportTitle('block', ev.nativeEvent.layout.y)}>
+        <View style={styles.focusName}>
+          <Text
+            style={styles.name}
+            onLayout={(ev) => reportTitle('name', ev.nativeEvent.layout.y + ev.nativeEvent.layout.height)}
+          >
+            {shownName}
+          </Text>
+          {!!cn && <Text style={styles.mandarin}>{`${cn[0]} · ${cn[1]}`}</Text>}
           <Text style={[styles.groupChip, { color: GROUP_HUE[hold ? 'BALANCE' : e.g] || COLORS.paper }]}>
             {skill
               ? `SKILL · ${skill.label} · LEVEL ${lvI + 1}/${skill.steps.length}`
               : `${e.g} · ${breakdown[0][0].toUpperCase()} ${breakdown[0][1]}%`}
           </Text>
         </View>
-        {!hold && (
-          <Text style={styles.muscleLine}>
-            {breakdown.map((m) => `${m[0].toUpperCase()} ${m[1]}%`).join('  ·  ')}
-          </Text>
-        )}
+        {!hold && !showTechnique && <View style={styles.thumbnail}><DemoImage key={shownName} name={shownName} compact /></View>}
       </View>
 
-      <Text style={styles.howto}>
-        {step ? `${step[2]} Roll the wrists for a minute first.` : cueFor(shownName, e.g)}
-      </Text>
+      {hold && <Text style={styles.howto}>{step ? `${step[2]} Roll the wrists for a minute first.` : cueFor(shownName, e.g)}</Text>}
 
       {!!locked && (
         <View style={styles.lockBanner}>
@@ -192,7 +186,36 @@ export function ExerciseCard({
 
       {!hold && (
         <View style={{ gap: 12 }}>
-          {!!(last || bestSet) && (
+          <View style={styles.metrics}>
+            <View style={styles.metric}>
+              <Text style={styles.metricLabel}>{`Load (${unit}${isPerSide(shownName) ? ' per side' : ''})`}</Text>
+              <Text style={[styles.metricValue, { color: COLORS.load }]}>{conv(upcomingKg)}</Text>
+            </View>
+            <View style={styles.metric}>
+              <Text style={styles.metricLabel}>Reps</Text>
+              <Text style={styles.metricValue}>{reps}</Text>
+            </View>
+          </View>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ expanded: showTechnique }}
+            onPress={() => setShowTechnique((current) => !current)}
+            style={styles.disclosure}
+          >
+            <Text style={styles.disclosureText}>{showTechnique ? 'Hide exercise guide' : 'Exercise guide'}</Text>
+          </Pressable>
+          {showTechnique && (
+            <View style={styles.guide}>
+              <DemoImage key={shownName} name={shownName} />
+              <Text style={styles.howto}>{cueFor(shownName, e.g)}</Text>
+              <Text style={styles.muscleLine}>
+                {breakdown.map(([name, percent]) => `${name} ${percent}%`).join(', ')}
+              </Text>
+            </View>
+          )}
+
+          {!!(last || bestSet) && showSets && (
             <View style={styles.lastBox}>
               {!!last && <Text style={styles.lastLine}>{last}</Text>}
               {!!bestSet && <Text style={styles.bestLine}>{bestSet}</Text>}
@@ -220,7 +243,17 @@ export function ExerciseCard({
             </Pressable>
           )}
 
-          <View style={{ gap: 6 }}>
+          <Pressable
+            testID="focus-set-details"
+            accessibilityRole="button"
+            accessibilityState={{ expanded: showSets }}
+            onPress={() => setShowSets((current) => !current)}
+            style={styles.disclosure}
+          >
+            <Text style={styles.disclosureText}>{showSets ? 'Hide set details' : 'Set details'}</Text>
+          </Pressable>
+
+          {showSets && <View style={{ gap: 6 }}>
             <View style={styles.headRow}>
               <Text style={styles.headSet}>SET</Text>
               <View style={styles.headLoad}>
@@ -260,9 +293,9 @@ export function ExerciseCard({
                 />
               );
             })}
-          </View>
+          </View>}
 
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          {showSets && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             {!locked && <Text style={styles.hint}>TAP ✓ TO LOG · HOLD A LOGGED ✓ TO UNDO</Text>}
             {showAdjust && !locked && (
               <View style={{ flexDirection: 'row', gap: 6 }}>
@@ -280,7 +313,7 @@ export function ExerciseCard({
                 </Pressable>
               </View>
             )}
-          </View>
+          </View>}
         </View>
       )}
 
@@ -327,7 +360,7 @@ export function ExerciseCard({
         </View>
       )}
 
-      {restActive && (
+      {restActive && hold && (
         <RestPill
           kind={state.restBetween ? 'NEXT UP' : 'REST'}
           expired={restIsDone}
@@ -454,6 +487,23 @@ export function ExerciseCard({
 }
 
 const styles = StyleSheet.create({
+  focusHeading: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
+  focusName: { flex: 1, minWidth: 0, gap: 6 },
+  thumbnail: { width: 88, flexShrink: 0 },
+  metrics: {
+    flexDirection: 'row',
+    gap: 12,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: COLORS.hairlineStrong,
+    paddingVertical: 10,
+  },
+  metric: { flex: 1, minWidth: 0 },
+  metricLabel: { color: COLORS.paperDim, fontFamily: FONT.body500, fontSize: 14 },
+  metricValue: { color: COLORS.paper, fontFamily: FONT.condensed700, fontSize: 38, fontVariant: ['tabular-nums'] },
+  guide: { gap: 8 },
+  disclosure: { justifyContent: 'center', minHeight: 44, paddingHorizontal: 10, borderRadius: 8, backgroundColor: COLORS.inner },
+  disclosureText: { color: COLORS.paper, fontFamily: FONT.body600, fontSize: 16 },
   card: {
     backgroundColor: COLORS.card,
     borderWidth: 1,

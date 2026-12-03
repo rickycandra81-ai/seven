@@ -105,6 +105,15 @@ backup bisa dipindah antara keduanya.
 
 ## Update dari dalam app
 
+Riwayat desain disimpan lewat commit Git dan APK per rilis. Desain sebelum
+Fokus set tetap tersedia pada [build-21](https://github.com/rickycandra81-ai/seven/releases/tag/build-21).
+Untuk mengembalikan desain lama tanpa mencopot aplikasi, revert commit desain
+di `main` dan gunakan APK dari build baru. Nomor build tetap naik agar Android
+bisa memasangnya sebagai update dengan data latihan tetap tersedia.
+
+Build yang dijalankan manual dari branch lain menghasilkan artefak untuk
+pengujian. Hanya build dari `main` yang diterbitkan ke updater.
+
 Setiap build di GitHub Actions juga diterbitkan sebagai **Release** (`build-<nomor>`).
 App mengecek rilis terbaru saat dibuka, dan lewat tab **Progress → APP UPDATE**.
 Kalau ada build yang lebih baru: **Update** → APK terunduh → Android minta konfirmasi

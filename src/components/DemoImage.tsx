@@ -14,7 +14,7 @@ import { COLORS, FONT } from '../theme';
 // failed. `recyclingKey` is expo-image's own opt-out of that behaviour, and the
 // `key` makes React mount a fresh component per demo on top of it. The canvas
 // fixes the same bug with key={gifUrl} on its div.
-export function DemoImage({ name }: { name: string }) {
+export function DemoImage({ name, compact = false }: { name: string; compact?: boolean }) {
   const demo = demoFor(name);
   // state is keyed by demo, so a new exercise never inherits the old one's status
   const [status, setStatus] = useState<'loading' | 'ok' | 'error'>(
@@ -24,7 +24,7 @@ export function DemoImage({ name }: { name: string }) {
     setStatus(demo.kind === 'bundled' ? 'ok' : 'loading');
   }, [demo.key, demo.kind]);
 
-  if (demo.kind === 'none') return <Empty text="NO DEMO GIF FOR THIS MOVE" />;
+  if (demo.kind === 'none') return <Empty text="No demo" compact={compact} />;
 
   if (demo.kind === 'bundled') {
     return (
@@ -33,12 +33,12 @@ export function DemoImage({ name }: { name: string }) {
           key={demo.key}
           recyclingKey={demo.key}
           source={demo.module}
-          style={styles.demo}
+          style={[styles.demo, compact && styles.compact]}
           contentFit="contain"
           transition={0}
           accessibilityLabel={name}
         />
-        <Text style={styles.tag}>BUNDLED</Text>
+        {!compact && <Text style={styles.tag}>BUNDLED</Text>}
       </View>
     );
   }
@@ -50,7 +50,7 @@ export function DemoImage({ name }: { name: string }) {
   if (status === 'error') {
     const alt = photoFallback(name);
     if (alt) return <PhotoPair id={'alt:' + demo.key} a={alt.a} b={alt.b} />;
-    return <Empty text="DEMO UNAVAILABLE OFFLINE" />;
+    return <Empty text="Demo unavailable" compact={compact} />;
   }
 
   return (
@@ -59,7 +59,7 @@ export function DemoImage({ name }: { name: string }) {
         key={demo.key}
         recyclingKey={demo.key}
         source={{ uri: demo.uri }}
-        style={styles.demo}
+        style={[styles.demo, compact && styles.compact]}
         contentFit="contain"
         transition={0}
         cachePolicy="disk"
@@ -69,10 +69,10 @@ export function DemoImage({ name }: { name: string }) {
       />
       {status === 'loading' && (
         <View style={styles.cover}>
-          <Text style={styles.coverText}>LOADING DEMO…</Text>
+          <Text style={styles.coverText}>{compact ? 'Loading…' : 'LOADING DEMO…'}</Text>
         </View>
       )}
-      {status === 'ok' && <Text style={styles.tag}>{demo.source}</Text>}
+      {status === 'ok' && !compact && <Text style={styles.tag}>{demo.source}</Text>}
     </View>
   );
 }
@@ -86,9 +86,9 @@ function PhotoPair({ id, a, b }: { id: string; a: string; b: string }) {
   );
 }
 
-function Empty({ text }: { text: string }) {
+function Empty({ text, compact }: { text: string; compact: boolean }) {
   return (
-    <View style={styles.empty}>
+    <View style={[styles.empty, compact && styles.compactEmpty]}>
       <Text style={styles.emptyText}>{text}</Text>
     </View>
   );
@@ -108,10 +108,12 @@ export function prefetchDemos(names: string[]): void {
 
 const styles = StyleSheet.create({
   demo: { width: '100%', aspectRatio: 4 / 3, borderRadius: 14, backgroundColor: '#fff' },
+  compact: { aspectRatio: 1, borderRadius: 8 },
+  compactEmpty: { height: 88, borderRadius: 8, paddingHorizontal: 4 },
   pair: { flexDirection: 'row', gap: 2, borderRadius: 14, overflow: 'hidden' },
   photo: { flex: 1, aspectRatio: 3 / 4, backgroundColor: '#222' },
   empty: { height: 120, borderRadius: 14, backgroundColor: COLORS.inner, alignItems: 'center', justifyContent: 'center' },
-  emptyText: { fontFamily: FONT.condensed700, fontSize: 11, letterSpacing: 1.5, color: COLORS.paperFaint },
+  emptyText: { fontFamily: FONT.body500, fontSize: 12, color: COLORS.paperDim, textAlign: 'center' },
   cover: {
     ...StyleSheet.absoluteFillObject,
     borderRadius: 14,

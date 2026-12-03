@@ -32,37 +32,18 @@ export function SetRow(p: SetRowProps) {
 
   const [pressing, setPressing] = useState(false);
   const fill = useRef(new Animated.Value(0)).current;
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const longPressed = useRef(false);
-
-  const clear = () => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
-  };
   const start = () => {
-    longPressed.current = false;
     setPressing(true);
     p.onPressStart();
     fill.setValue(0);
     Animated.timing(fill, { toValue: 1, duration: LONG_PRESS_MS, useNativeDriver: false }).start();
-    timer.current = setTimeout(() => {
-      longPressed.current = true;
-      setPressing(false);
-      p.onForce();
-    }, LONG_PRESS_MS);
   };
   const end = () => {
-    clear();
     setPressing(false);
     fill.stopAnimation();
     p.onPressCancel();
-    if (longPressed.current) {
-      longPressed.current = false;
-      return;
-    }
-    p.onTap();
   };
-  useEffect(() => clear, []);
+  useEffect(() => () => fill.stopAnimation(), [fill]);
 
   const numFg = logged ? COLORS.accentInk : now ? COLORS.accent : 'rgba(242,244,247,0.45)';
 
@@ -92,6 +73,7 @@ export function SetRow(p: SetRowProps) {
               <Text style={[styles.stepSym, { color: COLORS.load }]}>−</Text>
             </Pressable>
             <TextInput
+              accessibilityLabel={`Set ${p.n} load`}
               value={p.loadText}
               onChangeText={p.onLoadText}
               onBlur={p.onLoadBlur}
@@ -123,8 +105,17 @@ export function SetRow(p: SetRowProps) {
 
       <Pressable
         disabled={p.readOnly}
+        accessibilityRole="button"
+        accessibilityLabel={logged ? `Set ${p.n} logged` : `Set ${p.n}`}
+        accessibilityHint={logged ? 'Hold to undo' : 'Hold to override rest'}
         onPressIn={start}
         onPressOut={end}
+        onPress={p.onTap}
+        onLongPress={() => {
+          setPressing(false);
+          p.onForce();
+        }}
+        delayLongPress={LONG_PRESS_MS}
         style={[
           styles.check,
           {
@@ -166,7 +157,7 @@ const styles = StyleSheet.create({
   numBox: { width: 28, height: 28, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   numText: { fontFamily: FONT.condensed700, fontSize: 14 },
   stepper: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 2 },
-  stepBtn: { width: 30, height: 36, alignItems: 'center', justifyContent: 'center' },
+  stepBtn: { width: 23, height: 44, alignItems: 'center', justifyContent: 'center' },
   stepLeft: { borderTopLeftRadius: 8, borderBottomLeftRadius: 8, borderTopRightRadius: 2, borderBottomRightRadius: 2 },
   stepRight: { borderTopRightRadius: 8, borderBottomRightRadius: 8, borderTopLeftRadius: 2, borderBottomLeftRadius: 2 },
   stepSym: { fontFamily: FONT.body500, fontSize: 18 },

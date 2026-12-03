@@ -3,6 +3,7 @@ import { Animated, Dimensions, Easing, PanResponder, Pressable, ScrollView, Styl
 import { DayPips } from '../components/DayPips';
 import { ExerciseCard } from '../components/ExerciseCard';
 import { ExerciseStrip } from '../components/ExerciseStrip';
+import { FocusSetBar } from '../components/FocusSetBar';
 import { DAYS } from '../data';
 import { countDone, curIdx, fours, heavyCount, pace, rowName, rowOrder, viewOnly } from '../logic';
 import { useStore } from '../store';
@@ -140,6 +141,7 @@ export function TodayScreen() {
         ref={scrollRef}
         style={{ flex: 1 }}
         contentContainerStyle={{ paddingHorizontal: 18 }}
+        keyboardShouldPersistTaps="handled"
         scrollEnabled={!swiping}
         stickyHeaderIndices={[4]}
         scrollEventThrottle={16}
@@ -222,6 +224,7 @@ export function TodayScreen() {
             }}
           >
             <ExerciseCard
+              key={`${day}-${cur}`}
               day={day}
               idx={cur}
               onTitleBottom={(y) => {
@@ -278,6 +281,8 @@ export function TodayScreen() {
           </Text>
         </Pressable>
       </ScrollView>
+
+      <FocusSetBar day={day} idx={cur} />
 
       {finishReady && (
         <View pointerEvents="box-none" style={styles.floatWrap}>
