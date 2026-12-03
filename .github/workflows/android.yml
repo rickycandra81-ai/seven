@@ -141,9 +141,9 @@ jobs:
 
       - name: Install Android screenshot reader
         run: |
-          if ! command -v tesseract >/dev/null; then
+          if ! command -v tesseract >/dev/null || ! /usr/bin/python3 -c 'import PIL'; then
             sudo apt-get update
-            sudo apt-get install -y tesseract-ocr
+            sudo apt-get install -y tesseract-ocr python3-pil
           fi
 
       - name: Simulate a workout on Android
@@ -153,7 +153,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
-          script: python3 .github/android-smoke.py "${{ steps.apk.outputs.name }}"
+          script: /usr/bin/python3 .github/android-smoke.py "${{ steps.apk.outputs.name }}"
 
       - uses: actions/upload-artifact@v4
         if: always()
