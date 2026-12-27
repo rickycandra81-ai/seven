@@ -66,7 +66,7 @@ def control(label, name, word):
         dump = adb("shell", "uiautomator", "dump", xml)
         if "dumped" in dump:
             for node in ET.fromstring(adb("exec-out", "cat", xml, binary=True)).iter("node"):
-                if label in (node.get("text"), node.get("content-desc")):
+                if label.casefold() in (node.get("text", "").casefold(), node.get("content-desc", "").casefold()):
                     left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
                     if right > left and bottom > top:
                         return ((left + right)//2, (top + bottom)//2)
@@ -111,12 +111,13 @@ def check_bonus():
         click(control("Downloads", "23-folder", "downloads"))
         fixture = control("seven-test.json", "23-downloads", "seven-test.json")
     click(fixture)
-    click(control("RESTORE", "24-confirm", "restore"))
+    click(control("Replace", "24-confirm", "replace"))
     time.sleep(3)
     click(control("TODAY", "25-today", "today"))
     click(control("TAP TO LOG THE SESSION", "26-finish", "session"))
     click(control("L-sit opsional", "27-optional", "opsional"))
     click(control("Full L-sit", "28-tuck", "4"))
+    control("Full L-sit", "29-selected", "full")
     click(control("Mulai · persiapan 5 dtk", "29-full", "mulai"))
     time.sleep(8)
     click(control("Stop & simpan", "30-timer", "stop"))
