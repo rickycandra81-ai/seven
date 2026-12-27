@@ -25,7 +25,8 @@ export interface HistEntry {
   comment?: SessionNote;
   partial?: boolean;
   reps?: number;
-  details?: { name: string; values: string[] }[];
+  details?: { name: string; values: string[]; planned?: number }[];
+  lSit?: { level: number; seconds: number }[];
   t: number; // Date.now() of the finished session
   day: number;
   vol: number; // kg x reps across the day

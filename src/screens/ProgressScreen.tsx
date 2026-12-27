@@ -1,3 +1,4 @@
+import { levels } from '../lsit';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polyline } from 'react-native-svg';
@@ -73,7 +74,7 @@ export function ProgressScreen() {
             </View>
           </>
         ) : (
-          <Text style={styles.empty}>Save a partial session or finish a day to start the chart.</Text>
+          <Text style={styles.empty}>Tutup hari atau selesaikan sesi untuk melihat grafik.</Text>
         )}
       </Card>
 
@@ -208,7 +209,7 @@ export function ProgressScreen() {
                     borderRadius: 9,
                     borderWidth: 1,
                     borderColor: cur ? 'rgba(255,255,255,0.2)' : COLORS.borderSoft,
-                    backgroundColor: full ? COLORS.paper : c ? 'rgba(255,255,255,0.14)' : COLORS.fillSoft,
+                    backgroundColor: full ? COLORS.paper : state.doneDays[n] ? COLORS.load : c ? 'rgba(255,255,255,0.14)' : COLORS.fillSoft,
                   }}
                 />
                 <Text style={styles.cycleNum}>{n}</Text>

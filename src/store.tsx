@@ -1,9 +1,10 @@
+import { recordLSit } from './lsit';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { readBackup, writeBackup } from './backup';
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState as RNAppState } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import { finishSession, projected, savePartial, resumeSession, logged } from './sessions';
+import { closePartial, finishSession, projected, savePartial, resumeSession, logged } from './sessions';
 import { CANON, DAYS } from './data';
 import {
   autoHeavy,
@@ -65,6 +66,7 @@ interface Actions {
   onLoadBlur: (name: string, valStr: string) => void;
   pick: (exId: string, planned: string, name: string) => void;
   finish: () => void;
+  logLSit: (day:number, t:number, level:number, seconds:number, index:number) => void;
   savePartial: (day: number, note: SessionNote) => void;
   resume: (day: number) => void;
   dismiss: () => void;
@@ -540,11 +542,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         }),
       savePartial: (day, note) => setState((prev) => {
         const s = rollWeek(commitTyped(prev));
-        const next = savePartial(s, day, note, Date.now());
+        const next = s.partials[day]?.paused
+          ? savePartial(s, day, note, Date.now())
+          : closePartial(s, day, note, Date.now());
         if (s.restId && !next.restId) disarmRest();
         return next;
       }),
       resume: (day) => setState((s) => resumeSession(rollWeek(s), day)),
+      logLSit: (d, t, level, seconds, index) =>
+        setState(s => recordLSit(rollWeek(s), d, t, level, seconds, index)),
       finish: () => setState((s) => finishSession(rollWeek(s), Date.now())),
       dismiss: () =>
         setState((s) => ({

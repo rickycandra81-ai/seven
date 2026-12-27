@@ -2,6 +2,7 @@
 
 import csv
 import io
+import json
 import re
 import xml.etree.ElementTree as ET
 import subprocess
@@ -84,6 +85,47 @@ def control(label, name, word):
     raise AssertionError(f"{name}: missing {label}")
 
 
+def check_bonus():
+    """Only in the disposable Actions emulator. Restore a full day awaiting Finish."""
+    if not any(adb("shell", "getprop", k).strip() == "1" for k in ("ro.kernel.qemu","ro.boot.qemu")):
+        raise AssertionError("Use a disposable emulator for the restore test")
+    backup = OUTPUT / "seven-test.json"
+    prog = {f"4-{i}": {"sets": 3, "reps": [10]*3, "kgs": [0]*3} for i in range(8)}
+    for i in (8, 9):
+        prog[f"4-{i}"] = {"sets": 3, "secs": [8]*3, "lv": 0}
+    backup.write_text(json.dumps({"app":"seven", "v":4, "data":{
+        "day":4, "prog":prog, "fours":{"4":[]}, "streak":2}}), encoding="utf-8")
+    path = "/sdcard/Download/seven-test.json"
+    adb("push", str(backup), path)
+    adb("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
+        "-d", "file:///storage/emulated/0/Download/seven-test.json")
+    for _ in range(6):
+        adb("shell", "input", "swipe", "520", "1850", "520", "400", "220")
+    time.sleep(1)
+    click(control("RESTORE", "22-import", "restore"))
+    time.sleep(1)
+    try:
+        fixture = control("seven-test.json", "23-picker", "seven-test.json")
+    except AssertionError:
+        click(control("Show roots", "23-menu", "recent"))
+        click(control("Downloads", "23-folder", "downloads"))
+        fixture = control("seven-test.json", "23-downloads", "seven-test.json")
+    click(fixture)
+    click(control("RESTORE", "24-confirm", "restore"))
+    time.sleep(3)
+    click(control("TODAY", "25-today", "today"))
+    click(control("TAP TO LOG THE SESSION", "26-finish", "session"))
+    click(control("L-sit opsional", "27-optional", "opsional"))
+    click(control("Full L-sit", "28-tuck", "4"))
+    click(control("Mulai · persiapan 5 dtk", "29-full", "mulai"))
+    time.sleep(8)
+    click(control("Stop & simpan", "30-timer", "stop"))
+    control("SET TERSIMPAN", "31-recorded", "tersimpan")
+    click(control("Selesai", "32-dismiss", "selesai"))
+    wait_button("Log set 1", True, name="33-day-five")
+    print("Verified full-day backup, optional L-sit countdown, saving a set and continuing.")
+
+
 def main():
     OUTPUT.mkdir(exist_ok=True)
     adb("shell", "cmd", "uimode", "night", "yes")
@@ -108,13 +150,19 @@ def main():
         click(control("Tutup", "10-demo", "tutup"))
         click(control("TODAY", "11-library-return", "today"))
         wait_button("Log set 3", True, name="12-untouched")
-        click(control("Simpan sebagian", "13-save", "sebagian"))
+        click(control("Tutup hari sebagian", "13-save", "sebagian"))
         click(control("Ngajar teman", "14-note", "ngajar"))
-        click(control("Simpan & lihat progres", "15-teaching", "lihat"))
-        control("Buka Hari 2", "16-saved", "buka")
-        click(control("Lanjut Hari 1", "17-resume", "lanjut"))
-        wait_button("Log set 3", True, name="18-resumed")
-        print("Verified guide during workout, partial save, teaching note and resume at set 3.")
+        click(control("Kunci Hari 1", "15-teaching", "kunci"))
+        wait_button("Log set 1", True, name="16-next-day")
+        adb("shell", "am", "force-stop", PACKAGE)
+        adb("shell", "am", "start", "-W", "-n", ACTIVITY)
+        wait_button("Log set 1", True, name="17-restored-day", timeout=45)
+        click(control("PROGRESS", "18-progress", "progress"))
+        control("Ngajar teman", "19-locked", "ngajar")
+        click(control("Rincian set", "20-summary", "rincian"))
+        control("Pull up", "21-details", "pull")
+        print("Verified guide during workout, locked partial, advance, teaching note and history.")
+        check_bonus()
         print("Verified dark mode, set logging, rest gate and saved progress on Android.")
     finally:
         capture("last-screen")

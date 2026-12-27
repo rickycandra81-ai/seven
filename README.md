@@ -131,9 +131,17 @@ Build lokal / Expo Go (build 0) tidak pernah menawarkan update.
 
 Buka **Latihan** saat sesi berjalan. Pilih kelompok otot atau cari nama gerakan. Pilihan program minggu ini muncul lebih dulu, termasuk pengganti dan level keseimbangan. Teks panduan tersedia lokal. GIF dan foto eksternal perlu koneksi saat pertama dibuka. Beberapa contoh memakai alat berbeda dan diberi keterangan.
 
-Setelah mencatat set, ketuk **Simpan sebagian**. Pilih **Ngajar teman** bila sesuai dan tambahkan catatan opsional. Di **Progress**, buka hari lain atau lanjutkan dari set yang tertunda. Simpan dulu sesi aktif sebelum berpindah. Timer set harus dihentikan sebelum menyimpan.
+Setelah mencatat set, pilih **Tutup hari sebagian**, pilih **Ngajar teman** bila sesuai, lalu konfirmasi **Kunci Hari**. Hari berikutnya langsung dipilih. Di **Progress → Rincian set**, tanda — berarti gerakan dilewati. Hari terkunci tidak bisa dilanjutkan atau direset sampai minggu berikutnya. Sesi tertunda dari build 29 tetap bisa dilanjutkan sebelum Senin.
 
-Set, repetisi dan volume masuk statistik satu kali. Hanya sesi lengkap yang menambah streak. Setiap Senin, sesi sebagian yang tersimpan diarsipkan dengan catatan dan tidak bisa dilanjutkan. Data dan catatan tetap di perangkat dan ikut dalam ekspor cadangan. Riwayat menyimpan hingga 60 sesi.
+Set, repetisi dan volume dicatat sekali. Hanya sesi lengkap yang menambah streak. Riwayat menyimpan hingga 60 sesi. Cadangan mencakup catatan dan set bonus.
+
+### L-sit opsional
+
+Setelah mencatat seluruh sesi utama, pilih **L-sit opsional** atau langsung lanjut. Tombol ini juga muncul di hari lengkap pada minggu yang sama. Pilih satu dari empat level. Ada waktu persiapan lima detik sebelum timer mulai menghitung. Tekan **Stop & simpan** setelah turun atau batalkan set. Rekor tiap level dan durasi per set tersimpan terpisah dari latihan utama. Lihat ilustrasi di **Latihan → Balance**. Referensi [progresi L-sit GMB](https://gmb.io/l-sit/).
+
+### Kembali ke build 29
+
+[Rilis build 29](https://github.com/rickycandra81-ai/seven/releases/tag/build-29) dan kode sumbernya tetap tersedia. Ekspor cadangan sebelum berganti versi. Untuk kembali tanpa uninstall, buat APK dengan nomor instalasi lebih tinggi dan sertifikat yang sama. Build lama tidak menampilkan rekaman L-sit.
 
 ### Kembali ke tampilan build 23
 

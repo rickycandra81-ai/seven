@@ -1,3 +1,5 @@
+import { levels } from '../lsit';
+import { LSitPose } from '../components/LSit';
 import { Image } from 'expo-image';
 import React, { useMemo, useState } from 'react';
 import { Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -10,6 +12,7 @@ import { COLORS as C, FONT as F, GROUP_HUE } from '../theme';
 
 function GuideSheet({name,close}:{name:string;close:()=>void}) {
   const g=guides[name];
+  const level=levels.findIndex(l=>l.name===name);
   return <Modal animationType="slide" visible onRequestClose={close}>
     <SafeAreaView style={styles.screen}>
       <View style={styles.head}>
@@ -19,7 +22,7 @@ function GuideSheet({name,close}:{name:string;close:()=>void}) {
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={styles.body}>
-        {pictures[name] ? <Image accessibilityLabel={name} source={SK_IMG(pictures[name])} contentFit="contain"
+        {level>=0 ? <LSitPose level={level}/> : pictures[name] ? <Image accessibilityLabel={name} source={SK_IMG(pictures[name])} contentFit="contain"
           style={{width:'100%',aspectRatio:1.45,backgroundColor:C.paper,borderRadius:14}}/> :
           <DemoImage key={name} name={name}/>}
         {name==='Belt squat' && <Pressable accessibilityRole="link" style={styles.close}

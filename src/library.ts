@@ -1,3 +1,4 @@
+import { levels, supports } from './lsit';
 import { CANON, DAYS, POOL } from './data';
 import { rowName, rowOrder } from './logic';
 import { SK } from './skills';
@@ -127,6 +128,8 @@ skills.forEach(([n,,,pic],i)=>{
   add(n,'Bahu, trisep dan otot inti','Siapkan area kosong, alas stabil dan pendamping. Gunakan level yang sudah dikuasai.',skillMoves[i],
     i<9?'Menjatuhkan bahu atau memaksa pergelangan yang nyeri.':'Melentingkan pinggang atau naik tanpa menguasai cara turun.');
 });
+levels.forEach(({name,cue})=>add(name,'Perut, fleksor pinggul, paha depan dan trisep',supports,cue,
+  'Bahu naik ke telinga, siku menekuk atau memakai dumbbell yang bisa menggelinding.'));
 export const labels:Record<string,string>={
   SHOULDER:'Shoulder · Bahu', CHEST:'Chest · Dada', BACK:'Back · Punggung', LEGS:'Legs · Kaki',
   BICEP:'Biceps · Bisep',TRICEP:'Triceps · Trisep',CORE:'Core · Perut',BALANCE:'Balance · Keseimbangan'
@@ -140,7 +143,7 @@ export function library(s:AppState) {
     program.set(n,days);
   }));
   return Object.keys(labels).map(group=>{
-    const names=group==='BALANCE'?Object.keys(pictures):Object.keys(POOL[group]);
+    const names=group==='BALANCE'?[...Object.keys(pictures),...levels.map(l=>l.name)]:Object.keys(POOL[group]);
     const items=names.map(name=>({name,days:program.get(CANON(name))||[]}));
     items.sort((a,b)=>(a.days[0]||8)-(b.days[0]||8));
     return {group,items};

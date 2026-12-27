@@ -1,3 +1,5 @@
+import { LSitButton } from './LSit';
+import { levels } from '../lsit';
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { DAYS } from '../data';
@@ -33,11 +35,12 @@ function Editor({day, close}: {day:number; close:()=>void}) {
   const m=s.partials[day];
   const [teacher,setTeacher]=useState(!!m?.teacher);
   const [note,setNote]=useState(m?.note || '');
+  const next=nextOpenDay(s,day);
   const h=sessionData(s,day,Date.now(),true).entry;
   return <Modal transparent animationType="slide" visible onRequestClose={close}>
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.overlay}>
       <ScrollView keyboardShouldPersistTaps="handled" style={styles.sheet} contentContainerStyle={styles.sheetBody}>
-        <Text style={styles.title}>{m?.paused?'Edit catatan':'Simpan sebagian'}</Text>
+        <Text style={styles.title}>{m?.paused?'Edit catatan':'Selesai sebagian'}</Text>
         <Text style={styles.body}>Hari {day} · {countDone(s,day)}/{DAYS[day-1].exs.length} gerakan selesai</Text>
         <Text style={styles.emphasis}>{summary(h)}</Text>
         <Pressable accessibilityRole="checkbox" accessibilityState={{checked:teacher}} accessibilityLabel="Ngajar teman"
@@ -47,8 +50,9 @@ function Editor({day, close}: {day:number; close:()=>void}) {
         <Text style={styles.body}>Catatan sesi (opsional)</Text>
         <TextInput accessibilityLabel="Catatan sesi" value={note} onChangeText={setNote} multiline maxLength={240}
           placeholder="Misalnya, lanjut Jumat setelah kelas" placeholderTextColor={C.paperDim} style={styles.input}/>
-        <Text style={styles.body}>Lanjutkan sebelum Senin dari {cue(s,day)}. Streak bertambah saat sesi lengkap.</Text>
-        <Button primary label={m?.paused?'Simpan catatan':'Simpan & lihat progres'} press={()=>{
+        <Text style={styles.body}>{m?.paused ? 'Sesi lama ini masih bisa dilanjutkan sebelum Senin.' :
+          `Hari ${day} akan dikunci. Gerakan yang dilewati ditandai — di Progress. Streak tetap. ${next && next!==day ? 'Berikutnya Hari '+next+'.' : 'Minggu ini selesai.'}`}</Text>
+        <Button primary label={m?.paused?'Simpan catatan':`Kunci Hari ${day}`} press={()=>{
           actions.savePartial(day,{teacher,note}); close();
         }}/>
         <Button label="Batal" press={close}/>
@@ -73,13 +77,16 @@ export function PartialControls(){
   const {state:s}=useStore();
   const [edit,setEdit]=useState(false);
   const d=s.day, m=s.partials[d];
-  if(s.doneDays[d] || !logged(s,d) || countDone(s,d)===DAYS[d-1].exs.length)return null;
+  if(s.doneDays[d] && countDone(s,d)<DAYS[d-1].exs.length)
+    return <Text style={[styles.emphasis,{color:C.load}]}>Selesai sebagian · Terkunci</Text>;
+  if(s.doneDays[d]) return <LSitButton key={d} day={d}/>;
+  if(!logged(s,d) || countDone(s,d)===DAYS[d-1].exs.length)return null;
   if (s.timerId) return <Text style={styles.body}>Hentikan timer set sebelum menyimpan sesi.</Text>;
   return <>
     {m?.paused && <Text style={styles.emphasis}>Sebagian · Hari {d}</Text>}
     {!!comment(m) && <Text style={styles.body}>{comment(m)}</Text>}
     {m?.paused && <Resume day={d}/>}
-    <Button label={m?.paused?'Edit catatan':'Simpan sebagian'} press={()=>setEdit(true)}/>
+    <Button label={m?.paused?'Edit catatan':'Tutup hari sebagian'} press={()=>setEdit(true)}/>
     {edit && <Editor day={d} close={()=>setEdit(false)}/>}
   </>;
 }
@@ -91,16 +98,21 @@ function HistoryRow({h,live}:{h:HistEntry; live:boolean}){
   const d=h.day;
   const paused=live && s.partials[d]?.paused;
   return <View style={styles.card}>
-    <Text style={styles.emphasis}>Hari {d} · {h.partial ? (live&&!paused?'Aktif':'Sebagian'):'Selesai'}</Text>
+    <Text style={styles.emphasis}>Hari {d} · {h.partial ? (live ? (paused?'Tersimpan':'Aktif') : 'Selesai sebagian'):'Selesai'}</Text>
     <Text style={styles.body}>{new Date(h.t).toLocaleDateString('id-ID')} · {DAYS[d-1].focus}</Text>
     <Text style={styles.body}>{summary(h)}</Text>
     {!!comment(h.comment) && <Text style={[styles.body,{color:C.load}]}>{comment(h.comment)}</Text>}
+    {!!h.lSit?.length && <Text style={[styles.body,{color:C.accent}]}>L-sit · {h.lSit.length} set tambahan</Text>}
+    {expanded && h.lSit?.map((v,i)=><Text style={styles.body} key={'hold-'+i}>{levels[v.level]?.name} · {v.seconds} dtk</Text>)}
     {paused && <Resume day={d}/>}
     {live && !paused && <Button label={`Kembali ke Hari ${d}`} press={()=>actions.goToDay(d)}/>}
     <Button label={expanded?'Tutup rincian':'Rincian set'} press={()=>setExpanded(!expanded)}/>
     {expanded && h.details?.map((row,i)=><View key={i}>
-      <Text style={styles.emphasis}>{row.name}</Text>
-      <Text style={styles.body}>{row.values.join(' · ')}</Text>
+      <View style={{flexDirection:'row',gap:8}}>
+        <Text style={[styles.emphasis,{flex:1}]}>{row.name}</Text>
+        <Text style={styles.body}>{row.values.length ? `${row.values.length}/${row.planned ?? row.values.length} set` : '—'}</Text>
+      </View>
+      {!!row.values.length && <Text style={styles.body}>{row.values.join(' · ')}</Text>}
     </View>)}
     {paused && <Button label="Edit catatan" press={()=>setEdit(true)}/>}
     {edit && paused && <Editor day={d} close={()=>setEdit(false)}/>}
@@ -110,11 +122,12 @@ function HistoryRow({h,live}:{h:HistEntry; live:boolean}){
 export function SessionHistory({history}:{history:HistEntry[]}){
   const {state}=useStore();
   const [show,setShow]=useState(false);
-  const rows=history.filter(h=>h.partial||h.comment).reverse();
+  const rows=history.filter(h=>h.partial||h.comment||h.lSit?.length).reverse();
   const live=(h:HistEntry)=>!!h.partial && state.partials[h.day]?.t===h.t;
-  const older=rows.filter(h=>!live(h));
+  const current=(h:HistEntry)=>live(h)|| ((h.partial || !!h.lSit?.length) && h.t >= (state.weekStart ?? Infinity));
+  const older=rows.filter(h=>!current(h));
   return <>
-    {rows.filter(live).map(h=><HistoryRow key={h.day} h={h} live/>)}
+    {rows.filter(current).map(h=><HistoryRow key={h.t+"-"+h.day} h={h} live={live(h)}/>)}
     {!!older.length && <Button label={show?'Tutup riwayat sesi':`Riwayat sesi tersimpan (${older.length})`} press={()=>setShow(!show)}/>}
     {show && older.map(h=><HistoryRow key={h.t+'-'+h.day} h={h} live={false}/>)}
   </>;

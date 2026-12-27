@@ -1,6 +1,6 @@
 import { breakdownFor } from './content';
 import { CANON, DAYS, isPerSide } from './data';
-import { countDone, E1RM, getLoad, id, loadKey, midIdx, P, rowName, viewOnly } from './logic';
+import { countDone, E1RM, getLoad, id, loadKey, midIdx, nextOpenDay, setsFor, P, rowName, viewOnly } from './logic';
 import { SK } from './skills';
 import { AppState, HistEntry, KgSeries, SessionNote } from './types';
 
@@ -16,7 +16,11 @@ export function sessionData(s: AppState, day: number, t: number, partial: boolea
   DAYS[day - 1].exs.forEach((e, i) => {
     const p = P(s, id(day, i));
     const k = p.sets || 0;
-    if (!k) return;
+    const planned = setsFor(s, day, i);
+    if (!k) {
+      if (partial) details.push({ name: rowName(s, day, i), values: [], planned });
+      return;
+    }
     const n = p.sub || e.n;
     const values: string[] = [];
     let top = 0, estimate = 0;
@@ -34,7 +38,7 @@ export function sessionData(s: AppState, day: number, t: number, partial: boolea
       vol += kg * r * (isPerSide(n) ? 2 : 1);
     }
     const name = e.L ? SK[e.L].steps[p.lv ?? 0]?.[0] || rowName(s, day, i) : n;
-    details.push({ name, values });
+    details.push({ name, values, planned });
     breakdownFor(n, e.g).forEach(([m, pc]) => {
       mus[m] = Math.round(((mus[m] || 0) + (k * pc) / 100) * 100) / 100;
     });
@@ -79,6 +83,20 @@ export function savePartial(s: AppState, day: number, comment: SessionNote, t: n
   if (editing) return { ...s, partials };
   return { ...s, partials, tab: 'progress', restId: null, restEndAt: null, restBetween: false, restExpired: false,
     sessionStart: null, altsOpen: null, open: null, curId: null, repsSel: {}, pressingId: null };
+}
+
+// Existing paused saves stay resumable. Newly closed days are final.
+export function closePartial(s: AppState, day: number, comment: SessionNote, t: number): AppState {
+  if (s.day !== day || viewOnly(s, day) || s.timerId) return s;
+  const saved = savePartial(s, day, comment, t);
+  if (saved === s) return s;
+  const next = recordSession(saved, day, t, true);
+  const partials = { ...next.partials };
+  delete partials[day];
+  const closed = { ...next, partials, doneDays: { ...s.doneDays, [day]: true } };
+  const following = nextOpenDay(closed, day);
+  return { ...closed, day: following ?? day, tab: following ? 'today' : 'progress', lockIdx: null,
+    toast: { name: `Hari ${day} · Selesai sebagian`, line: 'Rincian tersimpan di Progress' } };
 }
 
 export function resumeSession(s: AppState, day: number): AppState {

@@ -14,6 +14,7 @@ const { id, curIdx, setsFor, viewOnly, repsVal } = require('../src/logic');
 const { DAYS } = require('../src/data');
 
 const groups = library(initial);
+const {levels,recordLSit}=require('../src/lsit');
 const names = new Set();
 for (const {items} of groups) {
   let alternatives = false;
@@ -22,10 +23,10 @@ for (const {items} of groups) {
     if (!days.length) alternatives = true;
     else assert.ok(!alternatives, name);
     for (const field of ['target','setup','move','avoid']) assert.ok(guides[name]?.[field]?.trim(), name);
-    if (!pictures[name]) assert.notEqual(demoFor(name).kind,'none',name);
+    if (!pictures[name] && !levels.some(l=>l.name===name)) assert.notEqual(demoFor(name).kind,'none',name);
   }
 }
-assert.equal(names.size,161);
+assert.equal(names.size,165);
 const key = id(1,0);
 const changed = library({...initial,prog:{[key]:{sub:'Chin-up'}}});
 assert.ok(changed.find(x=>x.group==='BACK').items.find(x=>x.name==='Chin-up').days.includes(1));
@@ -66,3 +67,38 @@ assert.equal(finishSession(done,10),done);
 assert.equal(projected(done).hist.length,2);
 assert.equal(projected(done).hist.filter(x=>x.partial).length,1);
 console.log('Guide coverage, program ordering, actual sets, notes, day locks, resume, automatic advance and streak passed.');
+
+const {closePartial}=require('../src/sessions');
+const d4={...initial,day:4,streak:3,prog:{[id(4,0)]:{sets:1,kgs:[10],reps:[8]}}};
+const locked=closePartial(d4,4,meta,10);
+assert.equal(locked.day,5);
+assert.equal(locked.doneDays[4],true);
+assert.equal(locked.streak,3);
+assert.equal(locked.hist.length,1);
+assert.equal(locked.hist[0].comment.teacher,true);
+assert.equal(locked.hist[0].sets,1);
+assert.equal(locked.hist[0].details.length,DAYS[3].exs.length);
+assert.equal(locked.hist[0].details.filter(x=>x.values.length).length,1);
+assert.ok(viewOnly(locked,4));
+assert.equal(viewOnly(locked,5),'');
+assert.equal(projected(locked).hist.length,1);
+assert.equal(resumeSession(locked,4),locked);
+assert.equal(closePartial(locked,4,meta,11),locked);
+assert.equal(closePartial({...d4,doneDays:{1:true,2:true,3:true,5:true,6:true,7:true}},4,meta,12).tab,'progress');
+console.log('Locked day 4 advances to 5, no streak, no duplicate or reopened rows.');
+
+const complete={...done,weekStart:1};
+const bonus=recordLSit(complete,1,9,0,12,0);
+assert.equal(bonus.streak,done.streak);
+assert.equal(bonus.hist[0].sets,done.hist[0].sets);
+assert.equal(bonus.holdBest[levels[0].name],12);
+assert.equal(recordLSit(bonus,1,9,0,12,0),bonus);
+assert.equal(recordLSit(bonus,1,9,1,0,1),bonus);
+assert.equal(recordLSit(bonus,1,9,4,1,1),bonus);
+assert.equal(recordLSit(locked,4,10,0,10,0),locked);
+const full=recordLSit(bonus,1,9,3,5,1);
+assert.equal(full.hist[0].lSit.length,2);
+assert.equal(full.holdBest[levels[3].name],5);
+assert.equal(full.holdBest[levels[0].name],12);
+assert.equal(full.skillLv.LSIT,3);
+console.log('L-sit optional, independent records and guards passed.');
