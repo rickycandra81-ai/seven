@@ -26,7 +26,7 @@ export function sessionData(s: AppState, day: number, t: number, partial: boolea
     let top = 0, estimate = 0;
     for (let j = 0; j < k; j++) {
       if (e.k) {
-        values.push(`${p.secs?.[j] ?? 0} dtk`);
+        values.push(`${p.secs?.[j] ?? 0} sec`);
         continue;
       }
       const kg = p.kgs?.[j] ?? getLoad(s, n);
@@ -96,7 +96,7 @@ export function closePartial(s: AppState, day: number, comment: SessionNote, t: 
   const closed = { ...next, partials, doneDays: { ...s.doneDays, [day]: true } };
   const following = nextOpenDay(closed, day);
   return { ...closed, day: following ?? day, tab: following ? 'today' : 'progress', lockIdx: null,
-    toast: { name: `Hari ${day} · Selesai sebagian`, line: 'Rincian tersimpan di Progress' } };
+    toast: { badge: 'SAVED', name: `Day ${day} · Partial workout`, line: 'See details in Progress' } };
 }
 
 export function resumeSession(s: AppState, day: number): AppState {

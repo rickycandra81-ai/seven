@@ -55,6 +55,7 @@ export interface PR {
 }
 
 export interface Toast {
+  badge?: string;
   name: string;
   line: string;
 }

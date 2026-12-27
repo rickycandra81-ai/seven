@@ -127,27 +127,25 @@ Syarat: rilisnya harus bisa dibaca tanpa login. Pilih salah satu:
 
 Build lokal / Expo Go (build 0) tidak pernah menawarkan update.
 
-## Latihan dan sesi sebagian
+## Exercises and partial workouts
 
-Buka **Latihan** saat sesi berjalan. Pilih kelompok otot atau cari nama gerakan. Pilihan program minggu ini muncul lebih dulu, termasuk pengganti dan level keseimbangan. Teks panduan tersedia lokal. GIF dan foto eksternal perlu koneksi saat pertama dibuka. Beberapa contoh memakai alat berbeda dan diberi keterangan.
+Open **Exercises** at any time. Search by exercise or muscle, or expand a muscle group. Exercises in your program appear first, including substitutions and balance levels. Guides are available offline. External photos and GIFs need a connection the first time they load. Captions explain any equipment differences.
 
-Setelah mencatat set, pilih **Tutup hari sebagian**, pilih **Ngajar teman** bila sesuai, lalu konfirmasi **Kunci Hari**. Hari berikutnya langsung dipilih. Di **Progress → Rincian set**, tanda — berarti gerakan dilewati. Hari terkunci tidak bisa dilanjutkan atau direset sampai minggu berikutnya. Sesi tertunda dari build 29 tetap bisa dilanjutkan sebelum Senin.
+The interface and guides use English. Exercise cards retain the existing Mandarin names and pinyin. Seven preserves your own notes in their original language.
 
-Set, repetisi dan volume dicatat sekali. Hanya sesi lengkap yang menambah streak. Riwayat menyimpan hingga 60 sesi. Cadangan mencakup catatan dan set bonus.
+After logging at least one set, select **Finish partial workout**, optionally select **Coaching a friend** and add a note, then confirm **Lock Day**. Seven opens the next day. In **Progress → Set details**, a dash marks a skipped exercise. Locked days stay closed until Monday. You can still resume paused workouts from build 29 before Monday.
 
-### L-sit opsional
+Each set, rep and unit of volume counts once. Only complete workouts increase the streak. History keeps up to 60 workouts. Backups include notes and bonus sets.
 
-Setelah mencatat seluruh sesi utama, pilih **L-sit opsional** atau langsung lanjut. Tombol ini juga muncul di hari lengkap pada minggu yang sama. Pilih satu dari empat level. Ada waktu persiapan lima detik sebelum timer mulai menghitung. Tekan **Stop & simpan** setelah turun atau batalkan set. Rekor tiap level dan durasi per set tersimpan terpisah dari latihan utama. Lihat ilustrasi di **Latihan → Balance**. Referensi [progresi L-sit GMB](https://gmb.io/l-sit/).
+### Optional L-sit
 
-### Kembali ke build 29
+After logging all ten exercises, choose **Optional L-sit** or continue to the next day. You can reopen the bonus from a completed day that week. Pick one of four levels and start the five-second countdown. When you finish the hold, select **Stop & save** or **Discard set**. Seven records each hold and the best time per level separately. See **Exercises → Balance** for illustrations and the [GMB progression guide](https://gmb.io/l-sit/) for background.
 
-[Rilis build 29](https://github.com/rickycandra81-ai/seven/releases/tag/build-29) dan kode sumbernya tetap tersedia. Ekspor cadangan sebelum berganti versi. Untuk kembali tanpa uninstall, buat APK dengan nomor instalasi lebih tinggi dan sertifikat yang sama. Build lama tidak menampilkan rekaman L-sit.
+### Previous versions
 
-### Kembali ke tampilan build 23
+[Build 32](https://github.com/rickycandra81-ai/seven/releases/tag/build-32) retains the earlier multilingual interface. [Build 29](https://github.com/rickycandra81-ai/seven/releases/tag/build-29) predates bonus L-sit records. [Build 23](https://github.com/rickycandra81-ai/seven/releases/tag/build-23) and its [source](https://github.com/rickycandra81-ai/seven/tree/build-23) predate support for multiple partial sessions. Finish or archive those sessions before switching to that version.
 
-[Build 23](https://github.com/rickycandra81-ai/seven/releases/tag/build-23) dan [kode aslinya](https://github.com/rickycandra81-ai/seven/tree/build-23) tetap tersimpan. Ekspor cadangan dulu. Selesaikan semua sesi sebagian atau buka aplikasi setelah pergantian minggu agar sesi diarsipkan. Build 23 tidak mengenali beberapa hari yang belum selesai.
-
-Agar data lokal tetap ada, jangan hapus aplikasi. Untuk mengembalikan tampilan lama, buat cabang dari tag build-23 dan jalankan Android APK pada cabang itu dengan nomor build lebih tinggi dan sertifikat yang sama. Periksa hasil uji sebelum memasang. Android biasanya menolak pemasangan versi yang lebih rendah di atas versi baru.
+Export a backup before changing versions. To keep local data, leave Seven installed. For an in-place rollback, build from the previous tag on a separate branch with a higher Android version code and the same signing certificate. Test the APK before installing it.
 
 ### Regression checks
 

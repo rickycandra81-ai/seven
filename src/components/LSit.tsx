@@ -61,13 +61,13 @@ export function LSitButton({day,onDone}:{day:number;onDone?:()=>void}){
     setStart(null);
   }
   return <>
-    <Action label="L-sit opsional" primary onPress={()=>{
+    <Action label="Optional L-sit" primary onPress={()=>{
       setLevel(levels[s.skillLv.LSIT] ? s.skillLv.LSIT : 0);setOpen(true);
     }}/>
     {open && <Modal visible animationType="slide" onRequestClose={close}>
       <SafeAreaView style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content}>
-          <Text style={styles.kicker}>HARI {day}   /   BONUS DENGAN DUMBBELL</Text>
+          <Text style={styles.kicker}>DAY {day}   /   DUMBBELL BONUS</Text>
           <Text style={styles.title}>{current.name}</Text>
           <View style={styles.row}>
             {levels.map((l,i)=><Pressable key={l.name} disabled={running} accessibilityRole="button"
@@ -79,24 +79,24 @@ export function LSitButton({day,onDone}:{day:number;onDone?:()=>void}){
           <LSitPose level={level}/>
           <Text style={styles.cue}>{current.cue}</Text>
           <Text style={styles.body}>{supports}</Text>
-          {sets.length>0 && <Text style={styles.kicker}>SET TERSIMPAN</Text>}
+          {sets.length>0 && <Text style={styles.kicker}>SAVED SETS</Text>}
           {sets.map((v,i)=><View key={i} style={styles.row}>
             <Text style={[styles.body,{flex:1}]}>{i+1}   {levels[v.level]?.name}</Text>
-            <Text style={styles.cue}>{v.seconds} dtk</Text>
+            <Text style={styles.cue}>{v.seconds} sec</Text>
           </View>)}
         </ScrollView>
         <View style={styles.footer}>
           <View style={styles.row}>
             <View style={{flex:1}}>
-              <Text style={styles.cue}>{elapsed<0?'Bersiap':`Set ${sets.length+1}`}</Text>
-              <Text style={styles.body}>Rekor level {best ? best+' dtk' : '—'}</Text>
+              <Text style={styles.cue}>{elapsed<0?'Get ready':`Set ${sets.length+1}`}</Text>
+              <Text style={styles.body}>Level best {best ? best+' sec' : '—'}</Text>
             </View>
             <Text style={styles.clock}>{fmtTime(Math.abs(elapsed))}</Text>
           </View>
-          <Action primary label={!running?'Mulai · persiapan 5 dtk':elapsed<1?'Batal': 'Stop & simpan'} onPress={toggle}/>
-          {running ? (elapsed<1 ? <Text style={[styles.body,{textAlign:'center',minHeight:48}]}>Ambil posisi saat hitung mundur.</Text> :
-            <Action label="Batalkan set" onPress={()=>setStart(null)}/>) :
-            <Action label="Selesai" onPress={close}/>}
+          <Action primary label={!running?'Start · 5 sec countdown':elapsed<1?'Cancel': 'Stop & save'} onPress={toggle}/>
+          {running ? (elapsed<1 ? <Text style={[styles.body,{textAlign:'center',minHeight:48}]}>Get into position during the countdown.</Text> :
+            <Action label="Discard set" onPress={()=>setStart(null)}/>) :
+            <Action label="Done" onPress={close}/>}
         </View>
       </SafeAreaView>
     </Modal>}

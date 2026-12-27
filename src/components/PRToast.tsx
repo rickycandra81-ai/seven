@@ -8,7 +8,7 @@ export function PRToast({ toast }: { toast: Toast }) {
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.wrap, { top: insets.top + 10 }]} pointerEvents="none">
-      <Text style={styles.badge}>NEW PR</Text>
+      <Text style={styles.badge}>{toast.badge ?? 'NEW PR'}</Text>
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={styles.name} numberOfLines={1}>
           {toast.name}

@@ -22,12 +22,12 @@ export function DemoImage({ name, compact = false }: { name: string; compact?: b
 }
 
 const variants:Record<string,string>={
-  'Belt squat':'Foto memperlihatkan pola squat tanpa sabuk. Lihat video untuk posisi sabuk.',
-  'Landmine press':'Contoh arah dorongan dengan mesin. Untuk landmine, gunakan ujung palang tertambat.',
-  'Plate side raise':'Contoh dengan dumbbell. Gunakan pelat untuk variasi ini.',
-  'Seal row':'Contoh dengan bangku miring. Gunakan bangku datar yang cukup tinggi untuk seal row.',
-  'Weighted push-up':'Contoh pola push-up dasar. Pakai rompi yang pas untuk menambah beban.',
-  'Leaning cable raise':'Contoh gerak lengan. Pada variasi ini, tubuh sedikit miring.',
+  'Belt squat':'The photo shows a squat without a belt. See the video for belt placement.',
+  'Landmine press':'The machine shows the pressing angle. For a landmine press, use the free end of an anchored bar.',
+  'Plate side raise':'The demo uses dumbbells. Use a weight plate for this variation.',
+  'Seal row':'The demo uses an incline bench. For seal rows, use a flat bench high enough for your arms to hang freely.',
+  'Weighted push-up':'The demo shows a standard push-up. Wear a snug weighted vest for added resistance.',
+  'Leaning cable raise':'The demo shows the arm movement. Lean slightly away from the pulley for this variation.',
 };
 function Media({ name, compact }: {name:string; compact:boolean}) {
   const demo = demoFor(name);
@@ -65,7 +65,7 @@ function Media({ name, compact }: {name:string; compact:boolean}) {
   if (status === 'error') {
     const alt = photoFallback(name);
     if (alt) return <PhotoPair id={'alt:' + demo.key} a={alt.a} b={alt.b} />;
-    return <Empty text="Demo tidak tersedia. Periksa koneksi." compact={compact} />;
+    return <Empty text="Demo unavailable. Check your connection." compact={compact} />;
   }
 
   return (
@@ -94,7 +94,7 @@ function Media({ name, compact }: {name:string; compact:boolean}) {
 
 function PhotoPair({ id, a, b }: { id: string; a: string; b: string }) {
   const [failed, setFailed] = useState(false);
-  if (failed) return <Empty text="Foto tidak tersedia. Periksa koneksi." compact={false} />;
+  if (failed) return <Empty text="Photo unavailable. Check your connection." compact={false} />;
   return (
     <View key={id} style={styles.pair}>
       <Image onError={() => setFailed(true)} recyclingKey={id + '0'} source={{ uri: a }} style={styles.photo} contentFit="contain" transition={0} cachePolicy="disk" />

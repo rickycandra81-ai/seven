@@ -6,7 +6,7 @@ import { Tab } from '../types';
 
 const TABS: { key: Tab; label: string; radius: number }[] = [
   { key: 'today', label: 'TODAY', radius: 2 },
-  { key: 'library', label: 'LATIHAN', radius: 4 },
+  { key: 'library', label: 'EXERCISES', radius: 4 },
   { key: 'progress', label: 'PROGRESS', radius: 6 },
 ];
 

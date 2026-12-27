@@ -726,7 +726,7 @@ export function weekStartOf(t: number): number {
 // finished, or while another day has sets logged and is not finished yet.
 // Returns why (for the banner), or '' when the day can be worked.
 export function viewOnly(state: AppState, day: number): string {
-  if (state.partials[day]?.paused) return 'SESI TERSIMPAN';
+  if (state.partials[day]?.paused) return 'SAVED SESSION';
   if (state.timerId && !state.timerId.startsWith(day + '-')) return 'TIMER ACTIVE';
   if ((state.doneDays || {})[day]) return `DAY ${day} DONE`;
   for (let d = 1; d <= 7; d++) {

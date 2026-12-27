@@ -274,7 +274,7 @@ export function TodayScreen() {
             ]}
           >
             {dayDone
-              ? (doneCount < total ? 'SELESAI SEBAGIAN · TERKUNCI' : `DAY ${day} DONE · RESETS MONDAY`)
+              ? (doneCount < total ? 'PARTIAL WORKOUT · LOCKED' : `DAY ${day} DONE · RESETS MONDAY`)
               : locked
                 ? `VIEW ONLY · ${locked}`
                 : finishReady

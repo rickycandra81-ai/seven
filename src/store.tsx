@@ -244,7 +244,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(saveBlob(state))).catch(() =>
-      setState((s) => ({ ...s, toast: { name: 'Gagal menyimpan', line: 'PERIKSA RUANG PENYIMPANAN' } }))
+      setState((s) => ({ ...s, toast: { badge: 'ERROR', name: 'Unable to save', line: 'CHECK DEVICE STORAGE' } }))
     );
   }, [
     hydrated,
@@ -661,9 +661,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       exportBackup: async () => {
         try {
           const name = await writeBackup(saveBlob(stateRef.current));
-          setState((s) => ({ ...s, toast: { name: 'Backup saved', line: name.toUpperCase() } }));
+          setState((s) => ({ ...s, toast: { badge: 'SAVED', name: 'Backup saved', line: name.toUpperCase() } }));
         } catch (e) {
-          setState((s) => ({ ...s, toast: { name: 'Backup failed', line: 'COULD NOT WRITE THE FILE' } }));
+          setState((s) => ({ ...s, toast: { badge: 'ERROR', name: 'Backup failed', line: 'COULD NOT WRITE THE FILE' } }));
         }
       },
       restoreBackup: async () => {
@@ -684,7 +684,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             timerId: null,
             timerStartAt: null,
             elapsed: 0,
-            toast: { name: 'Restored', line: 'FROM YOUR BACKUP FILE' },
+            toast: { badge: 'BACKUP', name: 'Restored', line: 'FROM YOUR BACKUP FILE' },
           }))
         );
       },

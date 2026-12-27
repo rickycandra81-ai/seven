@@ -7,7 +7,7 @@ require.extensions['.ts'] = (m, f) => m._compile(ts.transpileModule(fs.readFileS
 }).outputText, f);
 require.extensions['.gif'] = require.extensions['.png'] = (m, f) => { m.exports = f; };
 const { INITIAL_STATE: initial } = require('../src/types');
-const { library, guides, pictures } = require('../src/library');
+const { library, guides, pictures, labels } = require('../src/library');
 const { demoFor } = require('../src/gifs');
 const { savePartial, resumeSession, projected, finishSession } = require('../src/sessions');
 const { id, curIdx, setsFor, viewOnly, repsVal } = require('../src/logic');
@@ -27,6 +27,14 @@ for (const {items} of groups) {
   }
 }
 assert.equal(names.size,165);
+assert.deepEqual(Object.values(labels), ['Shoulders','Chest','Back','Legs','Biceps','Triceps','Core','Balance']);
+for (const [name, guide] of Object.entries(guides)) {
+  for (const text of Object.values(guide)) {
+    assert.doesNotMatch(text, /\b(dan|atau|lalu|dengan|tangan|kaki|bahu|dada|otot|tubuh|siku|beban|punggung|tahan|perlahan)\b/i, name);
+  }
+}
+assert.deepEqual(require('../src/content').cnFor('Pull up'), ['引体向上', 'Yǐntǐ xiàngshàng']);
+console.log('English guide checks and Mandarin exercise name passed.');
 const key = id(1,0);
 const changed = library({...initial,prog:{[key]:{sub:'Chin-up'}}});
 assert.ok(changed.find(x=>x.group==='BACK').items.find(x=>x.name==='Chin-up').days.includes(1));

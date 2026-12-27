@@ -16,14 +16,14 @@ function Button({ label, press, primary = false }: {label: string; press: () => 
   </Pressable>;
 }
 function summary(h: HistEntry) {
-  return `${h.sets} set  ·  ${h.reps ?? 0} repetisi  ·  ${+h.vol.toFixed(2)} kg volume`;
+  return `${h.sets} ${h.sets === 1 ? 'set' : 'sets'}  ·  ${h.reps ?? 0} ${h.reps === 1 ? 'rep' : 'reps'}  ·  ${+h.vol.toFixed(2)} kg volume`;
 }
 function comment(m?: SessionNote) {
-  return [m?.teacher && 'Ngajar teman', m?.note].filter(Boolean).join(' · ');
+  return [m?.teacher && 'Coaching a friend', m?.note].filter(Boolean).join(' · ');
 }
 function cue(s: AppState, day: number) {
   const i = curIdx({...s, day, curId:null});
-  return `${rowName(s,day,i)} · Set ${(P(s,id(day,i)).sets || 0)+1} dari ${setsFor(s,day,i)}`;
+  return `${rowName(s,day,i)} · Set ${(P(s,id(day,i)).sets || 0)+1} of ${setsFor(s,day,i)}`;
 }
 function activeDay(s: AppState) {
   if (s.timerId) return Number(s.timerId.split('-')[0]);
@@ -40,22 +40,22 @@ function Editor({day, close}: {day:number; close:()=>void}) {
   return <Modal transparent animationType="slide" visible onRequestClose={close}>
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.overlay}>
       <ScrollView keyboardShouldPersistTaps="handled" style={styles.sheet} contentContainerStyle={styles.sheetBody}>
-        <Text style={styles.title}>{m?.paused?'Edit catatan':'Selesai sebagian'}</Text>
-        <Text style={styles.body}>Hari {day} · {countDone(s,day)}/{DAYS[day-1].exs.length} gerakan selesai</Text>
+        <Text style={styles.title}>{m?.paused?'Edit note':'Partial workout'}</Text>
+        <Text style={styles.body}>Day {day} · {countDone(s,day)}/{DAYS[day-1].exs.length} exercises complete</Text>
         <Text style={styles.emphasis}>{summary(h)}</Text>
-        <Pressable accessibilityRole="checkbox" accessibilityState={{checked:teacher}} accessibilityLabel="Ngajar teman"
+        <Pressable accessibilityRole="checkbox" accessibilityState={{checked:teacher}} accessibilityLabel="Coaching a friend"
           onPress={()=>setTeacher(!teacher)} style={[styles.button,{alignSelf:'flex-start'},teacher && styles.checked]}>
-          <Text style={styles.action}>{teacher?'✓  ':'+  '}Ngajar teman</Text>
+          <Text style={styles.action}>{teacher?'✓  ':'+  '}Coaching a friend</Text>
         </Pressable>
-        <Text style={styles.body}>Catatan sesi (opsional)</Text>
-        <TextInput accessibilityLabel="Catatan sesi" value={note} onChangeText={setNote} multiline maxLength={240}
-          placeholder="Misalnya, lanjut Jumat setelah kelas" placeholderTextColor={C.paperDim} style={styles.input}/>
-        <Text style={styles.body}>{m?.paused ? 'Sesi lama ini masih bisa dilanjutkan sebelum Senin.' :
-          `Hari ${day} akan dikunci. Gerakan yang dilewati ditandai — di Progress. Streak tetap. ${next && next!==day ? 'Berikutnya Hari '+next+'.' : 'Minggu ini selesai.'}`}</Text>
-        <Button primary label={m?.paused?'Simpan catatan':`Kunci Hari ${day}`} press={()=>{
+        <Text style={styles.body}>Session note (optional)</Text>
+        <TextInput accessibilityLabel="Session note" value={note} onChangeText={setNote} multiline maxLength={240}
+          placeholder="e.g. Helped a friend with bench press" placeholderTextColor={C.paperDim} style={styles.input}/>
+        <Text style={styles.body}>{m?.paused ? 'You can resume this saved workout before Monday.' :
+          `Day ${day} will be locked. Skipped exercises appear as — in Progress. Your streak stays the same. ${next && next!==day ? 'Next up is Day '+next+'.' : 'That wraps up the week.'}`}</Text>
+        <Button primary label={m?.paused?'Save note':`Lock Day ${day}`} press={()=>{
           actions.savePartial(day,{teacher,note}); close();
         }}/>
-        <Button label="Batal" press={close}/>
+        <Button label="Cancel" press={close}/>
       </ScrollView>
     </KeyboardAvoidingView>
   </Modal>;
@@ -64,12 +64,12 @@ function Editor({day, close}: {day:number; close:()=>void}) {
 function Resume({day}:{day:number}) {
   const {state:s,actions}=useStore();
   const active=activeDay(s);
-  if (active && active!==day) return <Button label={`Kembali ke Hari ${active} yang aktif`} press={()=>actions.goToDay(active)}/>;
+  if (active && active!==day) return <Button label={`Return to Day ${active}`} press={()=>actions.goToDay(active)}/>;
   const next=nextOpenDay(s,day);
   return <>
     <Text style={styles.body}>{cue(s,day)}</Text>
-    <Button primary label={`Lanjut Hari ${day}`} press={()=>actions.resume(day)}/>
-    {!!next && next!==day && <Button label={`Buka Hari ${next}`} press={()=>actions.goToDay(next)}/>}
+    <Button primary label={`Resume Day ${day}`} press={()=>actions.resume(day)}/>
+    {!!next && next!==day && <Button label={`Open Day ${next}`} press={()=>actions.goToDay(next)}/>}
   </>;
 }
 
@@ -78,15 +78,15 @@ export function PartialControls(){
   const [edit,setEdit]=useState(false);
   const d=s.day, m=s.partials[d];
   if(s.doneDays[d] && countDone(s,d)<DAYS[d-1].exs.length)
-    return <Text style={[styles.emphasis,{color:C.load}]}>Selesai sebagian · Terkunci</Text>;
+    return <Text style={[styles.emphasis,{color:C.load}]}>Partial workout · Locked</Text>;
   if(s.doneDays[d]) return <LSitButton key={d} day={d}/>;
   if(!logged(s,d) || countDone(s,d)===DAYS[d-1].exs.length)return null;
-  if (s.timerId) return <Text style={styles.body}>Hentikan timer set sebelum menyimpan sesi.</Text>;
+  if (s.timerId) return <Text style={styles.body}>Stop the set timer before saving this workout.</Text>;
   return <>
-    {m?.paused && <Text style={styles.emphasis}>Sebagian · Hari {d}</Text>}
+    {m?.paused && <Text style={styles.emphasis}>Partial workout · Day {d}</Text>}
     {!!comment(m) && <Text style={styles.body}>{comment(m)}</Text>}
     {m?.paused && <Resume day={d}/>}
-    <Button label={m?.paused?'Edit catatan':'Tutup hari sebagian'} press={()=>setEdit(true)}/>
+    <Button label={m?.paused?'Edit note':'Finish partial workout'} press={()=>setEdit(true)}/>
     {edit && <Editor day={d} close={()=>setEdit(false)}/>}
   </>;
 }
@@ -98,23 +98,23 @@ function HistoryRow({h,live}:{h:HistEntry; live:boolean}){
   const d=h.day;
   const paused=live && s.partials[d]?.paused;
   return <View style={styles.card}>
-    <Text style={styles.emphasis}>Hari {d} · {h.partial ? (live ? (paused?'Tersimpan':'Aktif') : 'Selesai sebagian'):'Selesai'}</Text>
-    <Text style={styles.body}>{new Date(h.t).toLocaleDateString('id-ID')} · {DAYS[d-1].focus}</Text>
+    <Text style={styles.emphasis}>Day {d} · {h.partial ? (live ? (paused?'Saved':'In progress') : 'Partial workout'):'Complete'}</Text>
+    <Text style={styles.body}>{new Date(h.t).toLocaleDateString('en-US')} · {DAYS[d-1].focus}</Text>
     <Text style={styles.body}>{summary(h)}</Text>
     {!!comment(h.comment) && <Text style={[styles.body,{color:C.load}]}>{comment(h.comment)}</Text>}
-    {!!h.lSit?.length && <Text style={[styles.body,{color:C.accent}]}>L-sit · {h.lSit.length} set tambahan</Text>}
-    {expanded && h.lSit?.map((v,i)=><Text style={styles.body} key={'hold-'+i}>{levels[v.level]?.name} · {v.seconds} dtk</Text>)}
+    {!!h.lSit?.length && <Text style={[styles.body,{color:C.accent}]}>L-sit · {h.lSit.length} bonus {h.lSit.length === 1 ? 'set' : 'sets'}</Text>}
+    {expanded && h.lSit?.map((v,i)=><Text style={styles.body} key={'hold-'+i}>{levels[v.level]?.name} · {v.seconds} sec</Text>)}
     {paused && <Resume day={d}/>}
-    {live && !paused && <Button label={`Kembali ke Hari ${d}`} press={()=>actions.goToDay(d)}/>}
-    <Button label={expanded?'Tutup rincian':'Rincian set'} press={()=>setExpanded(!expanded)}/>
+    {live && !paused && <Button label={`Return to Day ${d}`} press={()=>actions.goToDay(d)}/>}
+    <Button label={expanded?'Hide set details':'Set details'} press={()=>setExpanded(!expanded)}/>
     {expanded && h.details?.map((row,i)=><View key={i}>
       <View style={{flexDirection:'row',gap:8}}>
         <Text style={[styles.emphasis,{flex:1}]}>{row.name}</Text>
-        <Text style={styles.body}>{row.values.length ? `${row.values.length}/${row.planned ?? row.values.length} set` : '—'}</Text>
+        <Text style={styles.body}>{row.values.length ? `${row.values.length}/${row.planned ?? row.values.length} sets` : '—'}</Text>
       </View>
-      {!!row.values.length && <Text style={styles.body}>{row.values.join(' · ')}</Text>}
+      {!!row.values.length && <Text style={styles.body}>{row.values.map(value => value.replace(/^(\d+) dtk$/, '$1 sec')).join(' · ')}</Text>}
     </View>)}
-    {paused && <Button label="Edit catatan" press={()=>setEdit(true)}/>}
+    {paused && <Button label="Edit note" press={()=>setEdit(true)}/>}
     {edit && paused && <Editor day={d} close={()=>setEdit(false)}/>}
   </View>;
 }
@@ -128,7 +128,7 @@ export function SessionHistory({history}:{history:HistEntry[]}){
   const older=rows.filter(h=>!current(h));
   return <>
     {rows.filter(current).map(h=><HistoryRow key={h.t+"-"+h.day} h={h} live={live(h)}/>)}
-    {!!older.length && <Button label={show?'Tutup riwayat sesi':`Riwayat sesi tersimpan (${older.length})`} press={()=>setShow(!show)}/>}
+    {!!older.length && <Button label={show?'Hide workout history':`Workout history (${older.length})`} press={()=>setShow(!show)}/>}
     {show && older.map(h=><HistoryRow key={h.t+'-'+h.day} h={h} live={false}/>)}
   </>;
 }

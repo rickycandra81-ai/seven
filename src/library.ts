@@ -9,130 +9,130 @@ export const guides: Record<string, Guide> = {};
 function add(names: string, target: string, setup: string, move: string, avoid: string) {
   for (const n of names.split('|')) guides[n] = {target, setup, move, avoid};
 }
-const back = 'Punggung lebar dan bisep', row = 'Punggung tengah, punggung lebar dan bisep';
-const press = 'Bahu depan, bahu samping dan trisep', side = 'Bahu samping', rear = 'Bahu belakang dan punggung atas';
-const chest = 'Dada, trisep dan bahu depan', legs = 'Paha depan dan bokong', hinge = 'Paha belakang dan bokong';
-const core = 'Perut dan otot penstabil tubuh';
-add('Pull up|Chin-up',back,'Gantung dengan tangan selebar bahu. Telapak menghadap ke tubuh untuk chin-up, menjauh untuk pull-up.','Tarik siku ke bawah hingga dagu melewati palang, lalu turun perlahan.','Mengayun kaki atau menjulurkan dagu.');
-add('Assisted pull-up|Machine pull-up',back,'Pilih beban bantuan dan naik ke bantalan sesuai petunjuk mesin.','Tarik badan ke atas dengan siku menuju rusuk, lalu turunkan terkendali.','Memantulkan bantalan atau melepas pegangan terlalu cepat.');
-add('Lat pull|Wide lat pull|Close lat pull|Neutral-grip pulldown|Plate-loaded pulldown',back,'Kunci paha di bantalan. Gunakan pegangan lebar, rapat, atau telapak berhadapan sesuai variasi.','Tarik siku ke rusuk hingga pegangan mendekati dada atas. Kembalikan perlahan.','Menarik ke belakang kepala atau mengayun badan.');
-add('Single-arm pulldown',back,'Pegang kabel atas dengan satu tangan dan jaga bahu sejajar.','Tarik siku ke sisi pinggang. Ulur kembali, lalu ganti sisi.','Memutar badan untuk menarik lebih berat.');
-add('Band pulldown',back,'Kaitkan karet kuat di atas kepala dan berlutut menghadap kait.','Tarik siku turun ke sisi badan lalu ulur kembali perlahan.','Memakai karet retak atau kait longgar.');
-add('Inverted row',row,'Pegang palang stabil dari bawah. Luruskan tubuh dari bahu hingga tumit.','Tarik dada ke palang lalu turunkan badan perlahan.','Pinggul turun atau dagu maju.');
-add('Standing cable row|Pulley|Seated cable row|Wide-grip cable row',row,'Hadap kabel dengan kaki bertumpu kuat. Jaga dada terbuka dan punggung netral.','Tarik pegangan ke rusuk sambil mendekatkan tulang belikat. Ulurkan lengan perlahan.','Mengayun pinggang atau mengangkat bahu.');
-add('Single-arm cable row',row,'Duduk tegak menghadap kabel. Pegang satu gagang dengan bahu sejajar.','Tarik siku ke belakang, tahan sebentar, lalu ulur dan ganti sisi.','Memutar tubuh mengikuti tangan.');
-add('45 roman chair',hinge,'Atur bantalan tepat di bawah lipatan pinggul dan kunci kaki.','Tekuk pinggul untuk turun, lalu kencangkan bokong hingga badan lurus.','Melentingkan punggung di atas posisi lurus.');
-add('Deadlift',hinge+' serta punggung','Berdiri dengan palang di atas tengah telapak kaki. Tekuk pinggul dan lutut untuk menggenggam palang.','Kencangkan perut, dorong lantai dan berdiri dengan palang dekat kaki. Turun dengan pinggul ke belakang.','Menyentak palang atau membulatkan punggung.');
-add('Barbell row|Smith machine row|T-bar row|Landmine row|Dumbbell row',row,'Dorong pinggul ke belakang, lutut sedikit ditekuk. Jaga punggung netral dan beban di bawah bahu.','Tarik beban ke rusuk bawah. Tahan sebentar lalu turunkan tanpa mengubah sudut badan.','Menggerakkan pinggul untuk mengangkat beban.');
-add('Chest-supported row|Seal row|Chest-supported machine row',row,'Topang dada pada bangku atau bantalan mesin. Biarkan lengan menjulur ke depan.','Tarik siku ke belakang mendekati rusuk, lalu turunkan beban perlahan.','Mengangkat dada dari bantalan.');
-add('Straight-arm pulldown', 'Punggung lebar','Hadap katrol tinggi dan condongkan badan sedikit. Tekuk siku tipis.','Ayun lengan dari bahu ke arah paha, lalu kembali dengan kendali.','Menekuk siku seperti gerakan trisep.');
-add('Machine pullover|Cable pullover|Dumbbell pullover','Punggung lebar dan dada','Topang punggung pada bangku atau kursi mesin. Mulai dengan lengan di atas kepala dalam rentang nyaman.','Bawa lengan melengkung ke depan dengan sudut siku tetap, lalu kembali perlahan.','Memaksa bahu terlalu jauh atau mengangkat rusuk.');
-add('Reverse fly|Bent-over dumbbell fly',rear,'Tekuk pinggul, jaga punggung netral dan siku sedikit ditekuk.','Buka lengan ke samping hingga sejajar badan, lalu turunkan perlahan.','Mengayun badan atau menarik siku seperti mendayung.');
-add('Face pull',rear,'Atur tali setinggi wajah. Pegang kedua ujungnya dan mundur sedikit.','Tarik tali ke wajah sambil membuka tangan ke sisi telinga, lalu kembali.','Menarik ke dada atau mendongakkan kepala.');
-add('Shoulder press|Machine shoulder press|Seated dumbbell press',press,'Duduk dengan telapak kaki menapak. Posisikan beban setinggi bahu, siku sedikit ke depan.','Dorong beban ke atas, lalu turunkan perlahan hingga posisi awal.','Melengkungkan pinggang atau menekuk pergelangan tangan.');
-add('Smith machine press',press,'Atur bangku dan pengaman agar palang turun di depan wajah, setinggi bahu.','Dorong lurus ke atas dan turunkan perlahan dalam rentang nyaman.','Menurunkan palang di belakang kepala.');
-add('Standing dumbbell press|Cable shoulder press',press,'Berdiri stabil dengan gagang di bahu, siku di bawah pergelangan. Untuk kabel, pakai katrol bawah.','Kencangkan perut dan dorong ke atas. Turunkan perlahan tanpa bantuan kaki.','Mendorong pinggul ke depan atau mengayun lutut.');
-add('Push press',press+' dan paha','Tahan beban di bahu. Tekuk lutut sedikit dengan badan tegak.','Dorong lantai dengan kuat lalu teruskan dorongan lengan ke atas. Turunkan ke bahu terkendali.','Membungkuk saat menekuk lutut.');
-add('Landmine press',press,'Hadap ujung palang yang tertambat. Tahan di depan satu bahu.','Dorong serong ke depan atas, kembali ke bahu dan ganti sisi.','Memutar pinggul mengikuti palang.');
-add('Pike push-up',press,'Tumpu tangan di lantai dan angkat pinggul membentuk huruf V terbalik.','Tekuk siku hingga kepala mendekati lantai di depan tangan. Dorong kembali.','Menumpukan berat pada kepala.');
-add('Dumbbell lateral raise|Cable lateral raise|Machine lateral raise|Band lateral raise|Plate side raise',side,'Mulai dengan lengan di samping badan dan siku sedikit ditekuk. Sesuaikan alat agar tahanan terasa dari bawah.','Angkat lengan ke samping hingga setinggi bahu atau batas nyaman. Turunkan perlahan.','Mengangkat bahu ke telinga atau mengayun beban.');
-add('Leaning cable raise',side,'Pegang penyangga kokoh dan miringkan badan menjauh dari katrol bawah.','Angkat gagang ke samping dengan siku sedikit ditekuk lalu turunkan terkendali.','Mengubah kemiringan badan tiap repetisi.');
-add('Arnold press',press,'Mulai dengan dumbbell di depan bahu dan telapak menghadap wajah.','Putar telapak ke depan sambil menekan ke atas, lalu balik gerakan perlahan.','Memaksa rotasi bahu atau membuka rusuk.');
-add('Front raise|Cable front raise|Plate front raise|Band front raise|Incline bench front raise','Bahu depan','Mulai dengan beban di depan paha atau lengan menggantung pada bangku miring.','Angkat lengan ke depan hingga setinggi bahu, lalu turunkan perlahan.','Mengayun pinggul untuk memulai gerak.');
-add('Landmine raise','Bahu depan dan samping','Pegang ujung palang yang tertambat di dekat panggul.','Angkat mengikuti lengkung palang ke arah luar sampai batas nyaman. Turunkan perlahan.','Memutar pinggang untuk mengangkat beban.');
-add('Reverse pec deck',rear,'Hadap sandaran dan atur kursi agar gagang setinggi bahu.','Buka kedua lengan ke belakang sampai sejajar tubuh, lalu kembali.','Mengangkat dada dari bantalan.');
-add('Cable reverse fly|Band pull-apart',rear,'Pegang karet atau kedua kabel silang di depan dada. Pertahankan siku sedikit ditekuk.','Buka lengan ke samping, tahan sebentar, lalu kembali perlahan.','Menekuk siku atau melentingkan badan.');
-add('Rope upright row','Bahu samping dan trapezius','Pegang tali dari katrol bawah di depan paha.','Tarik tali dekat badan dengan siku ke samping hingga batas nyaman di bawah bahu. Turunkan perlahan.','Memaksa siku terlalu tinggi saat bahu terasa terjepit.');
-add('Chest press|Cable chest press',chest,'Atur pegangan setinggi dada. Tumpukan kaki dan jaga pergelangan lurus.','Dorong pegangan ke depan, rapatkan dada dan kembali perlahan.','Membiarkan bahu maju atau siku melebar berlebihan.');
-add('Bench press|Dumbell Bench press|Smith machine bench|Close-grip bench press','Dada dan trisep','Berbaring dengan kaki menapak, belikat stabil dan beban di atas dada. Untuk genggaman rapat, gunakan lebar bahu.','Turunkan beban perlahan ke arah dada, lalu dorong kembali. Gunakan pengaman atau pendamping saat memakai palang.','Memantulkan beban di dada atau mengangkat pinggul.');
-add('Incline bench press|Incline dumbbell press|Incline machine press|Incline cable press','Dada atas, bahu depan dan trisep','Atur sandaran miring dan sejajarkan pegangan dengan dada atas.','Dorong ke atas dari dada. Turunkan perlahan dengan siku tetap di bawah pergelangan.','Sandaran terlalu tegak atau pinggul terangkat.');
-add('Decline bench press','Dada bagian bawah dan trisep','Kunci kaki di bangku menurun dan gunakan pengaman atau pendamping.','Turunkan palang ke dada bawah, lalu dorong kembali dengan terkendali.','Memantulkan palang atau melepas tumpuan kaki.');
-add('Floor press|Dumbbell floor press',chest,'Berbaring di lantai dengan lutut ditekuk dan beban di atas dada.','Turunkan hingga lengan atas menyentuh lantai dengan lembut. Berhenti sejenak lalu dorong kembali.','Membenturkan siku ke lantai.');
-add('Pec fly|Butterfly','Dada','Atur kursi agar siku atau gagang sejajar dada. Sandarkan punggung.','Dekatkan kedua lengan di depan dada lalu buka perlahan sampai batas nyaman.','Memaksa lengan terlalu jauh ke belakang.');
-add('Dumbbell fly|Incline dumbbell fly','Dada','Berbaring di bangku datar atau miring sesuai variasi, dumbbell di atas dada dan siku sedikit ditekuk.','Buka lengan membentuk busur, lalu rapatkan kembali di atas dada.','Mengubah sudut siku atau meregangkan bahu terlalu jauh.');
-add('Low-to-high cable fly','Dada atas','Pegang dua gagang katrol bawah dengan satu kaki di depan.','Rapatkan tangan menyerong ke atas di depan dada atas, lalu kembali.','Mengangkat bahu atau mengayun badan.');
-add('High-to-low cable fly','Dada bagian bawah','Pegang katrol tinggi, maju satu langkah dan tekuk siku sedikit.','Bawa kedua tangan melengkung ke depan bawah, lalu buka kembali perlahan.','Menekuk siku seperti saat menekan beban.');
-add('Cross-body cable fly|Band fly','Dada','Pasang kabel atau karet kuat di belakang setinggi dada. Ambil posisi stabil.','Gerakkan lengan melintasi depan dada dengan sudut siku tetap. Kembali perlahan.','Memutar pinggang atau mengangkat bahu.');
-add('Chest dip|Dip machine','Dada bawah dan trisep','Pegang palang sejajar atau gagang mesin. Condongkan badan sedikit ke depan.','Tekuk siku dalam rentang nyaman, lalu dorong pegangan ke bawah.','Turun terlalu dalam atau mengangkat bahu.');
-add('Incline push-up|Decline push-up|Deficit push-up|Push-up to failure|Band push-up|Weighted push-up',chest,'Jaga tubuh lurus. Gunakan tumpuan stabil untuk variasi tinggi dan pastikan karet atau beban tambahan terpasang aman.','Turunkan dada dengan siku menyerong ke belakang, dorong kembali. Berhenti saat posisi tubuh mulai berubah.','Pinggul turun atau memakai beban yang mudah bergeser.');
-add('Abductor','Bokong samping dan panggul luar','Duduk tegak dengan sisi luar paha menempel pada bantalan.','Buka kedua paha, tahan sebentar, lalu tutup perlahan.','Mengayun tubuh untuk menggerakkan bantalan.');
-add('Adductor','Paha dalam','Duduk dengan bantalan di sisi dalam paha. Atur bukaan awal yang nyaman.','Rapatkan paha lalu buka kembali dengan kendali.','Melepas beban mendadak atau memaksa bukaan terlalu lebar.');
-add('Calves raises|Dumbbell single-leg calf raise|Hack squat single-leg calf raise|Seated calf raise|Smith machine calf raise|Donkey calf raise|Leg press calf raise','Betis','Tumpu pangkal jari kaki pada pijakan stabil. Untuk satu kaki, gunakan pegangan penyeimbang.','Naikkan tumit, tahan sebentar lalu turunkan perlahan melalui pergelangan kaki.','Memantul atau mendorong dengan lutut.');
-add('Dumbell squat|Goblet squat|Front squat|Back squat|Smith machine squat|Hack squat|Belt squat',legs,'Buka kaki selebar bahu dan stabilkan beban. Arahkan ujung kaki sedikit keluar.','Tekuk lutut dan pinggul bersamaan, lalu dorong lantai dengan seluruh telapak kaki.','Tumit terangkat atau lutut jatuh ke dalam.');
-add('Leg extension','Paha depan','Sejajarkan lutut dengan poros mesin dan letakkan bantalan di atas pergelangan kaki.','Luruskan lutut, tahan sebentar lalu turunkan perlahan.','Menyentak kaki atau mengangkat pinggul dari kursi.');
-add('Pistol Squat|Box pistol squat|Assisted pistol squat',legs,'Berdiri satu kaki dan luruskan kaki lain ke depan. Gunakan bangku atau pegangan untuk variasi bantuan.','Turunkan pinggul perlahan sambil menjaga lutut searah jari kaki, lalu berdiri dan ganti sisi.','Tumit terangkat atau kehilangan keseimbangan saat turun.');
-add('Seated leg curl|Lying leg curl','Paha belakang','Sejajarkan poros mesin dengan lutut. Posisikan bantalan tepat di atas tumit.','Tekuk lutut untuk membawa tumit mendekati bokong, kemudian ulur dengan kendali.','Mengangkat pinggul atau menyentak bantalan.');
-add('Bulgarian split squat',legs,'Letakkan punggung kaki belakang di bangku stabil. Tumpukan berat ke kaki depan.','Turunkan lutut belakang lalu dorong melalui kaki depan untuk berdiri. Ganti sisi.','Mendorong dominan dari kaki belakang.');
-add('Walking lunge',legs,'Berdiri tegak lalu ambil satu langkah cukup panjang.','Tekuk kedua lutut, dorong melalui kaki depan dan lanjutkan dengan kaki sebelah.','Langkah terlalu sempit atau lutut depan jatuh ke dalam.');
-add('Step-up',legs,'Letakkan seluruh telapak satu kaki di atas bangku yang kokoh.','Dorong lewat kaki di atas bangku, berdiri tegak lalu turun perlahan. Ganti kaki.','Melompat menggunakan kaki bawah.');
-add('Leg press',legs,'Sandarkan pinggul dan punggung. Tempatkan kaki di tengah pelat.','Turunkan pelat hingga sebelum pinggul terangkat. Dorong kembali dengan telapak tetap rata.','Mengunci lutut dengan hentakan.');
-add('Romanian deadlift|Single-leg RDL|Good morning|Cable pull-through',hinge,'Kencangkan perut, tekuk lutut sedikit dan jaga tulang belakang netral.','Dorong pinggul ke belakang hingga paha belakang teregang, lalu kencangkan bokong untuk berdiri.','Membulatkan punggung atau mengubah gerakan menjadi squat.');
-add('Hip thrust','Bokong dan paha belakang','Sandarkan punggung atas pada bangku kokoh, kaki menapak dan beban beralas di panggul.','Dorong pinggul ke atas sampai bahu, pinggul dan lutut segaris. Turun perlahan.','Mendongakkan kepala atau melentingkan pinggang.');
-add('Triceps|Bar pushdown|Single-arm cable extension','Trisep','Hadap katrol tinggi dan rapatkan siku di samping badan.','Dorong gagang ke bawah dengan meluruskan siku, lalu naikkan perlahan.','Mengayun bahu atau menggerakkan siku ke depan.');
-add('Overhead cable extension|Overhead rope extension','Trisep','Belakangi katrol dan pegang gagang di belakang kepala. Arahkan siku ke depan atas.','Luruskan siku ke atas dan depan lalu tekuk perlahan.','Melebarkan siku atau melengkungkan pinggang.');
-add('Skull crusher','Trisep','Berbaring di bangku. Pegang beban ringan di atas bahu dengan lengan atas stabil.','Tekuk siku perlahan ke arah belakang kepala, lalu luruskan kembali.','Menurunkan beban cepat ke wajah.');
-add('Bench dip','Trisep','Letakkan tangan di tepi bangku stabil, lutut ditekuk dan pinggul dekat bangku.','Tekuk siku sedikit ke belakang dalam rentang nyaman, lalu dorong kembali.','Memaksa bahu turun terlalu dalam.');
-add('Dumbbell kickback','Trisep','Condongkan badan dengan punggung netral. Tahan siku di dekat rusuk.','Luruskan lengan ke belakang lalu tekuk kembali tanpa mengayun.','Menggerakkan lengan atas.');
-add('Cable curl|EZ-bar curl|Barbell curl|Dumbbell curl|Incline dumbbell curl|Hammer curl|Cable hammer curl|Reverse curl','Bisep, brakialis dan lengan bawah','Pegang beban dengan pergelangan lurus. Jaga lengan atas stabil.','Tekuk siku untuk mengangkat beban ke arah bahu lalu turunkan perlahan.','Mengayun punggung atau membawa siku jauh ke depan.');
-add('Preacher curl|Machine curl','Bisep','Sesuaikan kursi agar lengan atas menempel rata pada bantalan.','Tekuk siku untuk menarik beban lalu turunkan dengan kendali.','Mengangkat siku atau menjatuhkan beban di akhir gerak.');
-add('Zottman curl','Bisep dan lengan bawah','Berdiri dengan dumbbell di sisi tubuh dan telapak ke depan.','Tekuk siku. Putar telapak ke bawah di atas, turunkan perlahan lalu putar kembali.','Mengayun badan atau memutar pergelangan dengan hentakan.');
-add('Cable crunch','Perut depan','Berlutut menghadap katrol atas dengan tali di sisi kepala.','Dekatkan rusuk ke panggul sambil mengembuskan napas, lalu kembali perlahan.','Menarik tali dengan tangan atau hanya menekuk pinggul.');
-add('Dragon flag',core,'Berbaring di bangku stabil dan pegang penyangga di belakang kepala. Gunakan variasi lutut tertekuk dulu.','Bertumpu pada punggung atas, turunkan tubuh sebagai satu garis hanya sejauh bisa dikendalikan.','Menekan leher atau membiarkan pinggang melengkung.');
-add('Hanging leg raise','Perut dan fleksor pinggul','Bergantung stabil pada palang dengan bahu aktif.','Angkat kaki sambil menggulung panggul sedikit ke depan. Turun perlahan.','Mengayun tubuh untuk mengangkat kaki.');
-add('Ab wheel',core,'Berlutut dengan roda di bawah bahu, perut dan bokong aktif.','Gulirkan roda ke depan hanya sejauh pinggang tetap netral, lalu tarik kembali.','Menjangkau terlalu jauh sampai pinggang turun.');
-add('Decline sit-up','Perut dan fleksor pinggul','Kunci kaki pada bangku menurun dan silangkan tangan di dada.','Angkat badan terkendali, lalu turunkan perlahan.','Menarik belakang kepala atau melenting saat naik.');
-add('Plank',core,'Posisikan siku di bawah bahu dan tumpu kaki pada ujung jari.','Pertahankan garis lurus kepala hingga tumit sambil bernapas normal.','Menahan napas atau menurunkan pinggul.');
+const back = 'Lats and biceps', row = 'Mid back, lats and biceps';
+const press = 'Front delts, side delts and triceps', side = 'Side delts', rear = 'Rear delts and upper back';
+const chest = 'Chest, triceps and front delts', legs = 'Quads and glutes', hinge = 'Hamstrings and glutes';
+const core = 'Abs and core stabilizers';
+add('Pull up|Chin-up',back,'Hang with hands shoulder-width apart. Face your palms toward you for chin-ups and away for pull-ups.','Pull your elbows down until your chin clears the bar. Lower slowly.','Swinging your legs or reaching up with your chin.');
+add('Assisted pull-up|Machine pull-up',back,'Select the assistance level and step onto the pad as shown on the machine.','Pull your elbows toward your ribs to lift yourself. Lower under control.','Bouncing off the pad or letting go too soon.');
+add('Lat pull|Wide lat pull|Close lat pull|Neutral-grip pulldown|Plate-loaded pulldown',back,'Secure your thighs under the pads. Use a wide, close or neutral grip for your variation.','Draw your elbows toward your ribs and bring the handles toward your upper chest. Return slowly.','Pulling behind your head or swinging your torso.');
+add('Single-arm pulldown',back,'Hold the high cable in one hand. Keep your shoulders level.','Pull your elbow toward your waist. Reach up slowly and switch sides.','Twisting your torso to move more weight.');
+add('Band pulldown',back,'Secure a band overhead and kneel facing the anchor.','Pull your elbows down to your sides. Let your arms straighten slowly.','Using a cracked band or a loose anchor.');
+add('Inverted row',row,'Grip a secure bar from below. Keep a straight line from shoulders to heels.','Pull your chest to the bar, then lower slowly.','Dropping your hips or jutting your chin forward.');
+add('Standing cable row|Pulley|Seated cable row|Wide-grip cable row',row,'Face the cable with your feet firmly planted. Keep your chest up and spine neutral.','Pull the handle to your ribs and squeeze your shoulder blades together. Extend your arms slowly.','Rocking back or shrugging.');
+add('Single-arm cable row',row,'Sit tall facing the cable. Hold one handle with your shoulders level.','Draw your elbow back, pause and extend your arm. Switch sides.','Rotating your torso with your arm.');
+add('45 roman chair',hinge,'Set the pad just below your hip crease and secure your feet.','Hinge at the hips to lower your torso. Squeeze your glutes to return to a straight line.','Arching your back past the straight position.');
+add('Deadlift','Hamstrings, glutes and back','Stand with the bar over your midfoot. Bend your hips and knees to grip it.','Brace your core and push through the floor to stand. Keep the bar close to your legs. Push your hips back to lower it.','Jerking the bar or rounding your back.');
+add('Barbell row|Smith machine row|T-bar row|Landmine row|Dumbbell row',row,'Hinge at your hips with knees slightly bent. Keep your back neutral and the weight below your shoulders.','Row toward your lower ribs. Pause and lower the weight without changing your torso angle.','Using your hips to swing the weight up.');
+add('Chest-supported row|Seal row|Chest-supported machine row',row,'Rest your chest on the bench or machine pad. Let your arms reach forward.','Pull your elbows back toward your ribs. Lower the weight slowly.','Lifting your chest off the pad.');
+add('Straight-arm pulldown','Lats','Face a high pulley and lean forward slightly. Keep a small bend in your elbows.','Sweep your arms down to your thighs from the shoulders. Return under control.','Bending your elbows as in a triceps pushdown.');
+add('Machine pullover|Cable pullover|Dumbbell pullover','Lats and chest','Support your back on a bench or machine seat. Start with your arms comfortably overhead.','Sweep your arms forward in an arc. Keep the same elbow angle as you return slowly.','Forcing the shoulder stretch or flaring your ribs.');
+add('Reverse fly|Bent-over dumbbell fly',rear,'Hinge at your hips with your spine neutral and elbows slightly bent.','Raise your arms out to the sides until they line up with your torso. Lower slowly.','Swinging your torso or pulling your elbows back into a row.');
+add('Face pull',rear,'Set the rope at face height. Grip both ends and step back slightly.','Pull the rope toward your face, spreading your hands toward your ears. Return slowly.','Pulling to your chest or tipping your head back.');
+add('Shoulder press|Machine shoulder press|Seated dumbbell press',press,'Sit with your feet flat. Hold the weights at shoulder height with your elbows slightly forward.','Press overhead, then lower slowly to the starting position.','Arching your lower back or bending your wrists.');
+add('Smith machine press',press,'Adjust the bench and safety stops so the bar lowers in front of your face to shoulder height.','Press straight up. Lower slowly through a comfortable range.','Lowering the bar behind your head.');
+add('Standing dumbbell press|Cable shoulder press',press,'Stand firmly with the handles at shoulder height and elbows under wrists. Use low pulleys for cables.','Brace your core and press overhead. Lower slowly without using your legs.','Pushing your hips forward or bouncing at the knees.');
+add('Push press','Front delts, side delts, triceps and quads','Hold the weight at shoulder height. Bend your knees slightly with your torso upright.','Drive through the floor and press overhead. Lower the weight to your shoulders under control.','Leaning forward during the dip.');
+add('Landmine press',press,'Face the free end of an anchored bar. Hold it in front of one shoulder.','Press up and forward, return to your shoulder and switch sides.','Rotating your hips with the bar.');
+add('Pike push-up',press,'Plant your hands on the floor and lift your hips into an inverted V.','Bend your elbows to bring your head near the floor in front of your hands. Push back up.','Resting your weight on your head.');
+add('Dumbbell lateral raise|Cable lateral raise|Machine lateral raise|Band lateral raise|Plate side raise',side,'Start with your arms by your sides and elbows slightly bent. Set the equipment for resistance from the bottom.','Raise your arms out to the sides as high as comfortable, up to shoulder height. Lower slowly.','Shrugging or swinging the weight.');
+add('Leaning cable raise',side,'Hold a sturdy support and lean away from the low pulley.','Raise the handle out to your side with your elbow slightly bent. Lower under control.','Changing your lean on each rep.');
+add('Arnold press',press,'Hold the dumbbells in front of your shoulders with palms facing you.','Rotate your palms forward as you press overhead. Reverse the motion slowly.','Forcing the rotation or flaring your ribs.');
+add('Front raise|Cable front raise|Plate front raise|Band front raise|Incline bench front raise','Front delts','Start with the weight in front of your thighs or your arms hanging from an incline bench.','Raise your arms forward to shoulder height. Lower slowly.','Swinging your hips to start the lift.');
+add('Landmine raise','Front and side delts','Hold the free end of an anchored bar near your hip.','Follow the arc of the bar up and out as far as comfortable. Lower slowly.','Twisting your waist to lift the bar.');
+add('Reverse pec deck',rear,'Face the pad and set the seat so the handles are at shoulder height.','Spread your arms back until they line up with your torso. Return slowly.','Lifting your chest off the pad.');
+add('Cable reverse fly|Band pull-apart',rear,'Hold a band or crossed cables in front of your chest with your elbows slightly bent.','Open your arms to the sides, pause and return slowly.','Bending your elbows further or arching your back.');
+add('Rope upright row','Side delts and traps','Hold the rope from a low pulley in front of your thighs.','Keep the rope close as you lift your elbows out to the sides. Stop below shoulder height and lower slowly.','Forcing your elbows higher if your shoulders pinch.');
+add('Chest press|Cable chest press',chest,'Set the handles at chest height. Plant your feet and keep your wrists straight.','Press forward, squeeze your chest and return slowly.','Rolling your shoulders forward or flaring your elbows too far.');
+add('Bench press|Dumbell Bench press|Smith machine bench|Close-grip bench press','Chest and triceps','Lie with feet planted, shoulder blades stable and weight above your chest. Use shoulder width for a close grip.','Lower the weight toward your chest, then press up. Use safety stops or a spotter with a barbell.','Bouncing the weight off your chest or lifting your hips.');
+add('Incline bench press|Incline dumbbell press|Incline machine press|Incline cable press','Upper chest, front delts and triceps','Set the backrest at an incline. Line up the handles with your upper chest.','Press up from your chest. Lower slowly with your elbows under your wrists.','Setting the bench too upright or lifting your hips.');
+add('Decline bench press','Lower chest and triceps','Secure your feet on the decline bench. Use safety stops or a spotter.','Lower the bar to your lower chest and press up under control.','Bouncing the bar or letting your feet slip.');
+add('Floor press|Dumbbell floor press',chest,'Lie on the floor with knees bent and the weight above your chest.','Lower until your upper arms gently touch the floor. Pause and press back up.','Hitting the floor with your elbows.');
+add('Pec fly|Butterfly','Chest','Adjust the seat so your elbows or the handles line up with your chest. Rest your back on the pad.','Bring your arms together in front of your chest. Open slowly as far as comfortable.','Forcing your arms too far back.');
+add('Dumbbell fly|Incline dumbbell fly','Chest','Lie on a flat or incline bench with dumbbells above your chest and elbows slightly bent.','Open your arms in an arc, then bring them together over your chest.','Changing your elbow angle or overstretching your shoulders.');
+add('Low-to-high cable fly','Upper chest','Hold both low pulley handles with one foot forward.','Sweep your hands up and together in front of your upper chest. Return slowly.','Shrugging or swinging your torso.');
+add('High-to-low cable fly','Lower chest','Hold the high pulley handles, step forward and bend your elbows slightly.','Sweep both hands down and forward in an arc. Open slowly.','Bending your elbows as if doing a press.');
+add('Cross-body cable fly|Band fly','Chest','Secure the cable or band behind you at chest height. Take a stable stance.','Sweep your arm across your chest with a constant elbow angle. Return slowly.','Twisting your torso or shrugging.');
+add('Chest dip|Dip machine','Lower chest and triceps','Grip the parallel bars or machine handles. Lean forward slightly.','Bend your elbows as far as comfortable, then press down through the handles.','Dipping too low or shrugging.');
+add('Incline push-up|Decline push-up|Deficit push-up|Push-up to failure|Band push-up|Weighted push-up',chest,'Keep your body straight. Use stable supports for raised variations and secure any band or extra weight.','Lower your chest with your elbows angled back. Press up and stop when you can no longer keep your form.','Letting your hips sag or using a weight that can shift.');
+add('Abductor','Side glutes and outer hips','Sit upright with the outside of your thighs against the pads.','Spread your thighs, pause and bring them back slowly.','Rocking your torso to move the pads.');
+add('Adductor','Inner thighs','Sit with the pads against your inner thighs. Choose a comfortable starting width.','Squeeze your thighs together, then open under control.','Releasing the weight suddenly or starting too wide.');
+add('Calves raises|Dumbbell single-leg calf raise|Hack squat single-leg calf raise|Seated calf raise|Smith machine calf raise|Donkey calf raise|Leg press calf raise','Calves','Place the balls of your feet on a stable platform. Hold a support for single-leg variations.','Lift your heels, pause and lower them slowly through your ankles.','Bouncing or pushing through your knees.');
+add('Dumbell squat|Goblet squat|Front squat|Back squat|Smith machine squat|Hack squat|Belt squat',legs,'Stand with feet shoulder-width apart and toes turned out slightly. Steady the weight.','Bend your hips and knees together. Push through your whole foot to stand.','Lifting your heels or letting your knees cave in.');
+add('Leg extension','Quads','Line up your knees with the machine pivot. Set the pad just above your ankles.','Straighten your knees, pause and lower slowly.','Kicking the pad or lifting your hips off the seat.');
+add('Pistol Squat|Box pistol squat|Assisted pistol squat',legs,'Stand on one leg with the other extended forward. Use a bench or support for assisted variations.','Lower your hips slowly with your knee tracking over your toes. Stand and switch sides.','Lifting your heel or losing balance on the way down.');
+add('Seated leg curl|Lying leg curl','Hamstrings','Line up your knees with the machine pivot. Set the pad just above your heels.','Bend your knees to draw your heels toward your glutes. Extend under control.','Lifting your hips or jerking the pad.');
+add('Bulgarian split squat',legs,'Rest the top of your rear foot on a sturdy bench. Keep your weight on your front foot.','Lower your rear knee and push through the front foot to stand. Switch sides.','Pushing mainly through your rear foot.');
+add('Walking lunge',legs,'Stand tall and take a long step forward.','Bend both knees. Push through your front foot and step forward with the other leg.','Taking too narrow a step or letting the front knee cave in.');
+add('Step-up',legs,'Place one foot flat on a sturdy bench.','Push through that foot to stand tall. Step down slowly and switch legs.','Jumping off the trailing foot.');
+add('Leg press',legs,'Keep your hips and back against the pad. Place your feet in the middle of the plate.','Lower the plate until just before your hips lift. Press back with your feet flat.','Snapping your knees into lockout.');
+add('Romanian deadlift|Single-leg RDL|Good morning|Cable pull-through',hinge,'Brace your core, soften your knees and keep your spine neutral.','Push your hips back until you feel a hamstring stretch. Squeeze your glutes to stand.','Rounding your back or turning the hinge into a squat.');
+add('Hip thrust','Glutes and hamstrings','Rest your upper back on a sturdy bench. Plant your feet and pad the weight across your hips.','Raise your hips until shoulders, hips and knees line up. Lower slowly.','Tipping your head back or arching your lower back.');
+add('Triceps|Bar pushdown|Single-arm cable extension','Triceps','Face the high pulley with your elbows close to your sides.','Straighten your elbows to press the handle down. Let it rise slowly.','Swinging your shoulders or moving your elbows forward.');
+add('Overhead cable extension|Overhead rope extension','Triceps','Face away from the pulley. Hold the handle behind your head with elbows pointing up and forward.','Extend your elbows up and forward, then bend them slowly.','Flaring your elbows or arching your lower back.');
+add('Skull crusher','Triceps','Lie on a bench with a light weight above your shoulders. Keep your upper arms steady.','Bend your elbows slowly to lower the weight behind your head. Straighten them again.','Dropping the weight toward your face.');
+add('Bench dip','Triceps','Place your hands on the edge of a stable bench. Bend your knees and keep your hips close to the bench.','Bend your elbows back a little, staying within a comfortable range. Push back up.','Forcing your shoulders too low.');
+add('Dumbbell kickback','Triceps','Lean forward with a neutral spine. Keep your elbow close to your ribs.','Straighten your arm behind you. Bend it again without swinging.','Moving your upper arm.');
+add('Cable curl|EZ-bar curl|Barbell curl|Dumbbell curl|Incline dumbbell curl|Hammer curl|Cable hammer curl|Reverse curl','Biceps, brachialis and forearms','Keep your wrists straight and your upper arms still.','Bend your elbows to lift the weight toward your shoulders. Lower slowly.','Swinging your back or bringing your elbows too far forward.');
+add('Preacher curl|Machine curl','Biceps','Set the seat so your upper arms rest flat on the pad.','Curl the weight up and lower it under control.','Lifting your elbows or dropping the weight at the bottom.');
+add('Zottman curl','Biceps and forearms','Stand with dumbbells at your sides and palms facing forward.','Curl up, turn your palms down at the top and lower slowly. Turn your palms forward again.','Swinging your torso or twisting your wrists abruptly.');
+add('Cable crunch','Abs','Kneel facing the high pulley with the rope ends next to your head.','Exhale as you draw your ribs toward your hips. Return slowly.','Pulling with your arms or bending only at the hips.');
+add('Dragon flag',core,'Lie on a sturdy bench and grip a support behind your head. Start with bent knees.','Balance on your upper back. Lower your body as one unit only as far as you can control.','Putting pressure on your neck or arching your lower back.');
+add('Hanging leg raise','Abs and hip flexors','Hang from a bar with your shoulders engaged and your body still.','Raise your legs and curl your pelvis slightly toward your ribs. Lower slowly.','Swinging your body to lift your legs.');
+add('Ab wheel',core,'Kneel with the wheel under your shoulders. Engage your abs and glutes.','Roll forward only as far as you can keep your lower back neutral. Pull the wheel back.','Reaching so far that your lower back sags.');
+add('Decline sit-up','Abs and hip flexors','Secure your feet on the decline bench and cross your arms over your chest.','Raise your torso under control, then lower slowly.','Pulling on your head or using momentum to sit up.');
+add('Plank',core,'Set your elbows under your shoulders and balance on your toes.','Hold a straight line from head to heels and breathe normally.','Holding your breath or letting your hips sag.');
 
 const setup: Record<string,string> = {
-  'Hammer curl':'Pegang dumbbell di samping badan dengan telapak saling berhadapan.',
-  'Cable hammer curl':'Pegang ujung tali katrol bawah dengan kedua telapak saling berhadapan.',
-  'Reverse curl':'Pegang beban dari atas, telapak menghadap ke bawah dan siku dekat rusuk.',
-  'Incline dumbbell curl':'Sandarkan punggung pada bangku miring dan biarkan lengan menggantung.',
-  'Incline push-up':'Letakkan tangan di bangku stabil, kaki di lantai dan badan lurus.',
-  'Decline push-up':'Letakkan kaki di bangku stabil dan tangan di lantai. Jaga pinggul segaris bahu.',
-  'Deficit push-up':'Gunakan dua pegangan kokoh setinggi sama. Turun hanya sejauh bahu nyaman.',
-  'Band push-up':'Rentangkan karet di punggung atas dan tahan kedua ujung dengan telapak di lantai.',
-  'Weighted push-up':'Kenakan rompi beban yang pas dan mulai dari posisi plank tinggi.',
-  'Belt squat':'Pasang sabuk mesin di panggul sesuai petunjuk alat. Berdiri di tengah platform, pegangan hanya untuk keseimbangan.',
-  'Front squat':'Topang palang di bahu depan dengan siku tinggi dan dada tegak.',
-  'Back squat':'Letakkan palang di punggung atas, jauh dari leher. Atur pengaman sebelum mengangkat.',
-  'Goblet squat':'Tahan beban di depan dada dengan dua tangan dan siku mengarah ke bawah.',
-  'Hack squat':'Tempelkan punggung dan bahu ke bantalan mesin. Posisikan telapak rata di pelat.',
-  'Single-leg RDL':'Bertumpu pada satu kaki dengan lutut sedikit ditekuk. Julurkan kaki lain ke belakang saat menunduk.',
-  'Good morning':'Topang palang ringan pada punggung atas dan kencangkan perut.',
-  'Cable pull-through':'Belakangi katrol bawah. Pegang ujung tali yang lewat di antara kaki.',
+  'Hammer curl':'Stand with dumbbells at your sides and palms facing each other.',
+  'Cable hammer curl':'Hold both ends of the low pulley rope with palms facing each other.',
+  'Reverse curl':'Use an overhand grip with palms down and elbows close to your ribs.',
+  'Incline dumbbell curl':'Rest your back on an incline bench and let your arms hang.',
+  'Incline push-up':'Place your hands on a sturdy bench with feet on the floor and body straight.',
+  'Decline push-up':'Place your feet on a stable bench and hands on the floor. Keep your hips in line with your shoulders.',
+  'Deficit push-up':'Use two stable handles of equal height. Lower only as far as your shoulders feel comfortable.',
+  'Band push-up':'Stretch the band across your upper back and pin both ends under your palms on the floor.',
+  'Weighted push-up':'Wear a snug weighted vest and start in a high plank.',
+  'Belt squat':'Fit the belt around your hips as directed on the machine. Stand in the center of the platform and use the handles only for balance.',
+  'Front squat':'Rest the bar across the front of your shoulders. Keep your elbows high and chest up.',
+  'Back squat':'Rest the bar on your upper back, clear of your neck. Set the safety stops before lifting.',
+  'Goblet squat':'Hold the weight at chest height with both hands and point your elbows down.',
+  'Hack squat':'Keep your back and shoulders against the machine pads and feet flat on the plate.',
+  'Single-leg RDL':'Balance on one leg with a slight knee bend. Extend your other leg behind you as you hinge.',
+  'Good morning':'Rest a light bar on your upper back and brace your core.',
+  'Cable pull-through':'Face away from the low pulley. Reach between your legs for the rope ends.',
 };
 for (const [n,v] of Object.entries(setup)) guides[n].setup=v;
 const skillMoves = [
-  'Tumpukan lutut di belakang siku yang ditekuk. Geser berat ke depan sampai kaki terangkat sedikit.',
-  'Tumpukan lutut pada lengan atas, lalu luruskan siku secara bertahap sambil menjaga keseimbangan.',
-  'Dari tumpuan tangan dengan lutut ditekuk, ayun lutut pendek ke depan dan belakang dengan kendali.',
-  'Luruskan lengan, condongkan bahu melewati tangan dan tarik lutut ke dada hingga pinggul terangkat.',
-  'Dari tuck planche, ratakan punggung dan buka sudut paha perlahan hingga sekitar siku-siku.',
-  'Gunakan palang rendah. Pertahankan lutut terlipat sambil menekuk dan meluruskan siku perlahan.',
-  'Dari advanced tuck, luruskan satu kaki ke belakang. Ganti sisi pada set berikutnya.',
-  'Rentangkan kedua kaki lurus ke samping dan jaga tubuh sejajar lantai.',
-  'Rapatkan kaki lurus, dorong lantai dan tahan tubuh sejajar lantai.',
-  'Tangan di lantai, telapak kaki pada dinding. Luruskan tubuh dan aktifkan perut.',
-  'Hadap dinding dan naikkan kaki bertahap sambil mendekatkan tangan. Tahan tubuh lurus.',
-  'Dari posisi menghadap dinding, lepaskan satu kaki lalu sentuhkan kembali. Ganti sisi.',
-  'Geser tekanan ke jari tangan dan lepaskan kedua kaki sebentar. Kembali ke dinding perlahan.',
-  'Minta pendamping menahan kaki saat naik lalu mengurangi bantuan secara bertahap.',
-  'Dari posisi satu kaki di depan, letakkan tangan di lantai dan ayunkan satu kaki ke atas dengan kendali. Turun bergantian.',
-  'Susun bahu, pinggul dan kaki segaris di atas tangan. Atur keseimbangan melalui tekanan ujung jari.',
+  'Rest your knees against the backs of your bent elbows. Shift forward until your feet lift slightly.',
+  'Rest your knees on your upper arms. Gradually straighten your elbows while balancing.',
+  'Balance on your hands with knees tucked. Move your knees forward and back in small, controlled swings.',
+  'Straighten your arms, lean your shoulders past your hands and tuck your knees to your chest until your hips lift.',
+  'From a tuck planche, flatten your back and gradually open your hips to about 90 degrees.',
+  'Use low bars. Keep your knees tucked as you slowly bend and straighten your elbows.',
+  'From an advanced tuck, extend one leg behind you. Switch sides on the next set.',
+  'Spread your straight legs apart and keep your body parallel to the floor.',
+  'Bring your straight legs together. Push the floor away and keep your body parallel to it.',
+  'Place your hands on the floor and feet on the wall. Straighten your body and brace your core.',
+  'Face the wall and walk your feet up as you move your hands closer. Hold a straight line.',
+  'Face the wall. Lift one foot away, touch it back to the wall and switch sides.',
+  'Press through your fingers to lift both feet briefly off the wall. Return gently.',
+  'Ask a spotter to support your legs as you go up and gradually ease their support.',
+  'Start in a staggered stance. Plant your hands and kick one leg up under control. Lower one leg at a time.',
+  'Stack your shoulders, hips and feet above your hands. Adjust fingertip pressure to balance.',
 ];
 export const pictures: Record<string,string>={};
 const skills=[...SK.PLANCHE.steps,...SK.HANDSTAND.steps];
 skills.forEach(([n,,,pic],i)=>{
   pictures[n]=pic;
-  add(n,'Bahu, trisep dan otot inti','Siapkan area kosong, alas stabil dan pendamping. Gunakan level yang sudah dikuasai.',skillMoves[i],
-    i<9?'Menjatuhkan bahu atau memaksa pergelangan yang nyeri.':'Melentingkan pinggang atau naik tanpa menguasai cara turun.');
+  add(n,'Shoulders, triceps and core','Clear the area, use a stable surface and work with a spotter. Choose a level you can control.',skillMoves[i],
+    i<9?'Letting your shoulders collapse or pushing through wrist pain.':'Arching your lower back or going up before you know how to come down.');
 });
-levels.forEach(({name,cue})=>add(name,'Perut, fleksor pinggul, paha depan dan trisep',supports,cue,
-  'Bahu naik ke telinga, siku menekuk atau memakai dumbbell yang bisa menggelinding.'));
+levels.forEach(({name,cue})=>add(name,'Abs, hip flexors, quads and triceps',supports,cue,
+  'Shrugging, bending your elbows or using dumbbells that can roll.'));
 export const labels:Record<string,string>={
-  SHOULDER:'Shoulder · Bahu', CHEST:'Chest · Dada', BACK:'Back · Punggung', LEGS:'Legs · Kaki',
-  BICEP:'Biceps · Bisep',TRICEP:'Triceps · Trisep',CORE:'Core · Perut',BALANCE:'Balance · Keseimbangan'
+  SHOULDER:'Shoulders', CHEST:'Chest', BACK:'Back', LEGS:'Legs',
+  BICEP:'Biceps',TRICEP:'Triceps',CORE:'Core',BALANCE:'Balance'
 };
 export function library(s:AppState) {
   const program=new Map<string,number[]>();

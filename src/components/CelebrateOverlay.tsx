@@ -20,11 +20,11 @@ export function CelebrateOverlay({
       <View style={styles.disc} />
       <Text style={styles.big}>{`DAY ${day}\nLOGGED`}</Text>
       <Text style={styles.focus}>{`${DAYS[day - 1].focus} · ${total} OF ${total}`}</Text>
-      <Text style={styles.note}>Sesi utama sudah tercatat. Kamu bisa latihan L-sit atau langsung selesai.</Text>
+      <Text style={styles.note}>Workout logged. Try an optional L-sit or finish for today.</Text>
       <View style={{width:'100%',maxWidth:340,gap:10,marginTop:22}}>
         <LSitButton day={day} onDone={onDismiss}/>
         <Pressable accessibilityRole="button" onPress={onDismiss} style={{minHeight:48,justifyContent:'center',alignItems:'center'}}>
-          <Text style={styles.hint}>{nextDay ? `Selesai · lanjut Hari ${nextDay}` : 'Selesai minggu ini'}</Text>
+          <Text style={styles.hint}>{nextDay ? `Continue to Day ${nextDay}` : 'Finish the week'}</Text>
         </Pressable>
       </View>
     </View>

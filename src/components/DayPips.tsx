@@ -24,7 +24,7 @@ export function DayPips({
         return (
           <Pressable
             key={n}
-            accessibilityLabel={`Day ${n}${partial ? ", sebagian" : ""}`}
+            accessibilityLabel={`Day ${n}${partial ? ", partial workout" : ""}`}
             onPress={() => onPick(n)}
             style={[
               styles.pip,

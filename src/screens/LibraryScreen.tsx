@@ -18,7 +18,7 @@ function GuideSheet({name,close}:{name:string;close:()=>void}) {
       <View style={styles.head}>
         <Text style={[styles.title,{flex:1}]}>{name}</Text>
         <Pressable onPress={close} accessibilityRole="button" style={styles.close}>
-          <Text style={styles.action}>Tutup</Text>
+          <Text style={styles.action}>Close</Text>
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={styles.body}>
@@ -26,16 +26,16 @@ function GuideSheet({name,close}:{name:string;close:()=>void}) {
           style={{width:'100%',aspectRatio:1.45,backgroundColor:C.paper,borderRadius:14}}/> :
           <DemoImage key={name} name={name}/>}
         {name==='Belt squat' && <Pressable accessibilityRole="link" style={styles.close}
-          onPress={()=>Linking.openURL('https://cdn.muscleandstrength.com/exercises/weighted-squat.html').catch(()=>Alert.alert('Video tidak dapat dibuka'))}>
-          <Text style={styles.action}>Video Belt squat · Muscle & Strength</Text>
+          onPress={()=>Linking.openURL('https://cdn.muscleandstrength.com/exercises/weighted-squat.html').catch(()=>Alert.alert('Unable to open the video'))}>
+          <Text style={styles.action}>Belt squat video · Muscle & Strength</Text>
         </Pressable>}
-        <Text style={styles.label}>Otot sasaran</Text>
+        <Text style={styles.label}>Target muscles</Text>
         <Text style={styles.copy}>{g.target}</Text>
-        <Text style={styles.label}>Cara melakukan</Text>
+        <Text style={styles.label}>How to do it</Text>
         {[g.setup,g.move].map((line,i)=><View key={i} style={styles.step}>
           <Text style={styles.action}>{i+1}.</Text><Text style={[styles.copy,{flex:1}]}>{line}</Text>
         </View>)}
-        <Text style={[styles.label,{color:C.load}]}>Kesalahan umum</Text>
+        <Text style={[styles.label,{color:C.load}]}>Common mistakes</Text>
         <Text style={styles.copy}>{g.avoid}</Text>
       </ScrollView>
     </SafeAreaView>
@@ -53,12 +53,12 @@ export function LibraryScreen(){
     [name,labels[group],guides[name].target].join(' ').toLowerCase().includes(key))})).filter(g=>g.items.length);
   return <View style={styles.screen}>
     <View style={{padding:18,gap:12}}>
-      <Text style={styles.title}>Latihan</Text>
-      <TextInput accessibilityLabel="Cari latihan" placeholder="Cari gerakan atau otot" placeholderTextColor={C.paperDim}
+      <Text style={styles.title}>Exercises</Text>
+      <TextInput accessibilityLabel="Search exercises" placeholder="Search by exercise or muscle" placeholderTextColor={C.paperDim}
         value={query} onChangeText={v=>{setQuery(v);setOpen('')}} autoCorrect={false} autoCapitalize="none" style={styles.search}/>
     </View>
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.body,{paddingTop:0}]}>
-      {!visible.length && <Text style={styles.muted}>Tidak ada yang cocok. Coba nama gerakan atau otot lain.</Text>}
+      {!visible.length && <Text style={styles.muted}>No matches. Try a different exercise or muscle.</Text>}
       {visible.map(({group,items})=>{
         const expanded=open===group||(!open&&!!key);
         return <View key={group} style={styles.group}>
@@ -69,11 +69,11 @@ export function LibraryScreen(){
             <Text style={styles.label}>{expanded?'−':'+'}</Text>
           </Pressable>
           {expanded && items.map(({name,days},i)=><View key={name}>
-            {(!i||!!items[i-1].days.length!==!!days.length) && <Text style={styles.section}>{days.length?'Dalam programmu':'Gerakan lainnya'}</Text>}
+            {(!i||!!items[i-1].days.length!==!!days.length) && <Text style={styles.section}>{days.length?'In your program':'Other exercises'}</Text>}
             <Pressable accessibilityRole="button" accessibilityLabel={name} style={styles.item} onPress={()=>setSelected(name)}>
               <View style={{flex:1,gap:3}}>
                 <Text style={styles.copy}>{name}</Text>
-                {!!days.length && <Text style={styles.muted}>Hari {days.join(', ')}</Text>}
+                {!!days.length && <Text style={styles.muted}>{days.length === 1 ? 'Day' : 'Days'} {days.join(', ')}</Text>}
               </View>
               <Text style={styles.action}>›</Text>
             </Pressable>

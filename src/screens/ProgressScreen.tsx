@@ -74,7 +74,7 @@ export function ProgressScreen() {
             </View>
           </>
         ) : (
-          <Text style={styles.empty}>Tutup hari atau selesaikan sesi untuk melihat grafik.</Text>
+          <Text style={styles.empty}>Log a full or partial workout to see the chart.</Text>
         )}
       </Card>
 

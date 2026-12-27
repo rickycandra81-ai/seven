@@ -1,11 +1,11 @@
 import { AppState } from './types';
 
-export const supports = 'Gunakan dua dumbbell bersisi datar yang stabil di lantai antiselip. Pegang di samping pinggul, luruskan siku dan tekan bahu ke bawah.';
+export const supports = 'Place two stable, flat-sided dumbbells on a non-slip floor. Grip them beside your hips, straighten your elbows and press your shoulders down.';
 export const levels = [
-  { name: 'Tuck L-sit', cue: 'Angkat pinggul dan kedua kaki. Tarik lutut ke dada dan tahan.' },
-  { name: 'One-leg L-sit', cue: 'Dari tuck, luruskan satu kaki ke depan. Ganti sisi pada set berikutnya.' },
-  { name: 'Low L-sit', cue: 'Luruskan kedua kaki ke depan. Tahan tumit di atas lantai, lebih rendah dari pinggul.' },
-  { name: 'Full L-sit', cue: 'Luruskan kedua lutut dan angkat kaki sejajar lantai. Pertahankan pinggul di antara tangan.' },
+  { name: 'Tuck L-sit', cue: 'Lift your hips and feet. Draw your knees toward your chest and hold.' },
+  { name: 'One-leg L-sit', cue: 'From a tuck, extend one leg forward. Switch sides on the next set.' },
+  { name: 'Low L-sit', cue: 'Straighten both legs in front of you. Keep your heels off the floor and below hip height.' },
+  { name: 'Full L-sit', cue: 'Straighten both knees and raise your legs parallel to the floor. Keep your hips between your hands.' },
 ];
 
 export function completedSession(s: AppState, day: number) {
