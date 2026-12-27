@@ -3,6 +3,7 @@
 import csv
 import io
 import json
+import os
 import re
 import xml.etree.ElementTree as ET
 import subprocess
@@ -12,6 +13,7 @@ from pathlib import Path
 from PIL import Image, ImageOps, ImageStat
 
 
+os.environ["OMP_THREAD_LIMIT"] = "1"
 PACKAGE = "com.ricky.seven"
 ACTIVITY = f"{PACKAGE}/.MainActivity"
 OUTPUT = Path("focus-set-simulation")
@@ -114,13 +116,29 @@ def check_bonus():
     click(control("Replace", "24-confirm", "replace"))
     time.sleep(3)
     click(control("TODAY", "25-today", "today"))
-    click(control("TAP TO LOG THE SESSION", "26-finish", "session"))
+    # The pulsing Finish button keeps Android from going idle. Check the
+    # cyan button in the middle of the Pixel 6 screen before tapping it.
+    time.sleep(1)
+    capture("26-finish")
+    frame = Image.open(OUTPUT / "26-finish.png").convert("RGB")
+    w, h = frame.size
+    patch = frame.crop((int(.32*w), int(.46*h), int(.68*w), int(.52*h)))
+    r, g, b = ImageStat.Stat(patch).median
+    if not (r < 110 and g > 140 and b > 190):
+        raise AssertionError("Day four did not show the floating Finish button")
+    click((w//2, int(.49*h)))
     click(control("L-sit opsional", "27-optional", "opsional"))
     click(control("Full L-sit", "28-tuck", "4"))
     control("Full L-sit", "29-selected", "full")
-    click(control("Mulai · persiapan 5 dtk", "29-full", "mulai"))
-    time.sleep(8)
-    click(control("Stop & simpan", "30-timer", "stop"))
+    start = control("Mulai · persiapan 5 dtk", "29-full", "mulai")
+    click(start)
+    time.sleep(1)
+    capture("29-countdown")
+    time.sleep(7)
+    capture("30-timer")
+    # Running changes the same fixed button to Stop & simpan. The next
+    # assertion requires the resulting set, so a cancelled timer fails.
+    click(start)
     control("SET TERSIMPAN", "31-recorded", "tersimpan")
     click(control("Selesai", "32-dismiss", "selesai"))
     wait_button("Log set 1", True, name="33-day-five")
