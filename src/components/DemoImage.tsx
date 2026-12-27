@@ -15,6 +15,21 @@ import { COLORS, FONT } from '../theme';
 // `key` makes React mount a fresh component per demo on top of it. The canvas
 // fixes the same bug with key={gifUrl} on its div.
 export function DemoImage({ name, compact = false }: { name: string; compact?: boolean }) {
+  return <View>
+    <Media key={name} name={name} compact={compact}/>
+    {!!variants[name] && <Text style={{fontFamily:FONT.body500,color:COLORS.paper,fontSize:14,lineHeight:20,marginTop:8}}>{variants[name]}</Text>}
+  </View>;
+}
+
+const variants:Record<string,string>={
+  'Belt squat':'Foto memperlihatkan pola squat tanpa sabuk. Lihat video untuk posisi sabuk.',
+  'Landmine press':'Contoh arah dorongan dengan mesin. Untuk landmine, gunakan ujung palang tertambat.',
+  'Plate side raise':'Contoh dengan dumbbell. Gunakan pelat untuk variasi ini.',
+  'Seal row':'Contoh dengan bangku miring. Gunakan bangku datar yang cukup tinggi untuk seal row.',
+  'Weighted push-up':'Contoh pola push-up dasar. Pakai rompi yang pas untuk menambah beban.',
+  'Leaning cable raise':'Contoh gerak lengan. Pada variasi ini, tubuh sedikit miring.',
+};
+function Media({ name, compact }: {name:string; compact:boolean}) {
   const demo = demoFor(name);
   // state is keyed by demo, so a new exercise never inherits the old one's status
   const [status, setStatus] = useState<'loading' | 'ok' | 'error'>(
@@ -50,7 +65,7 @@ export function DemoImage({ name, compact = false }: { name: string; compact?: b
   if (status === 'error') {
     const alt = photoFallback(name);
     if (alt) return <PhotoPair id={'alt:' + demo.key} a={alt.a} b={alt.b} />;
-    return <Empty text="Demo unavailable" compact={compact} />;
+    return <Empty text="Demo tidak tersedia. Periksa koneksi." compact={compact} />;
   }
 
   return (
@@ -78,10 +93,12 @@ export function DemoImage({ name, compact = false }: { name: string; compact?: b
 }
 
 function PhotoPair({ id, a, b }: { id: string; a: string; b: string }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <Empty text="Foto tidak tersedia. Periksa koneksi." compact={false} />;
   return (
     <View key={id} style={styles.pair}>
-      <Image recyclingKey={id + '0'} source={{ uri: a }} style={styles.photo} contentFit="cover" transition={0} cachePolicy="disk" />
-      <Image recyclingKey={id + '1'} source={{ uri: b }} style={styles.photo} contentFit="cover" transition={0} cachePolicy="disk" />
+      <Image onError={() => setFailed(true)} recyclingKey={id + '0'} source={{ uri: a }} style={styles.photo} contentFit="contain" transition={0} cachePolicy="disk" />
+      <Image onError={() => setFailed(true)} recyclingKey={id + '1'} source={{ uri: b }} style={styles.photo} contentFit="contain" transition={0} cachePolicy="disk" />
     </View>
   );
 }

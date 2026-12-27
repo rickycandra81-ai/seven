@@ -126,3 +126,21 @@ Syarat: rilisnya harus bisa dibaca tanpa login. Pilih salah satu:
   = fine-grained token dengan izin *Contents: Read and write* untuk repo itu.
 
 Build lokal / Expo Go (build 0) tidak pernah menawarkan update.
+
+## Latihan dan sesi sebagian
+
+Buka **Latihan** saat sesi berjalan. Pilih kelompok otot atau cari nama gerakan. Pilihan program minggu ini muncul lebih dulu, termasuk pengganti dan level keseimbangan. Teks panduan tersedia lokal. GIF dan foto eksternal perlu koneksi saat pertama dibuka. Beberapa contoh memakai alat berbeda dan diberi keterangan.
+
+Setelah mencatat set, ketuk **Simpan sebagian**. Pilih **Ngajar teman** bila sesuai dan tambahkan catatan opsional. Di **Progress**, buka hari lain atau lanjutkan dari set yang tertunda. Simpan dulu sesi aktif sebelum berpindah. Timer set harus dihentikan sebelum menyimpan.
+
+Set, repetisi dan volume masuk statistik satu kali. Hanya sesi lengkap yang menambah streak. Setiap Senin, sesi sebagian yang tersimpan diarsipkan dengan catatan dan tidak bisa dilanjutkan. Data dan catatan tetap di perangkat dan ikut dalam ekspor cadangan. Riwayat menyimpan hingga 60 sesi.
+
+### Kembali ke tampilan build 23
+
+[Build 23](https://github.com/rickycandra81-ai/seven/releases/tag/build-23) dan [kode aslinya](https://github.com/rickycandra81-ai/seven/tree/build-23) tetap tersimpan. Ekspor cadangan dulu. Selesaikan semua sesi sebagian atau buka aplikasi setelah pergantian minggu agar sesi diarsipkan. Build 23 tidak mengenali beberapa hari yang belum selesai.
+
+Agar data lokal tetap ada, jangan hapus aplikasi. Untuk mengembalikan tampilan lama, buat cabang dari tag build-23 dan jalankan Android APK pada cabang itu dengan nomor build lebih tinggi dan sertifikat yang sama. Periksa hasil uji sebelum memasang. Android biasanya menolak pemasangan versi yang lebih rendah di atas versi baru.
+
+### Regression checks
+
+Run `node tests/seven.cjs` after `npm ci` to check the guide catalog, program substitutions and partial-session accounting. The Android workflow also tests a real release APK in dark mode on a Pixel 6 emulator.

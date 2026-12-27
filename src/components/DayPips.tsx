@@ -18,17 +18,19 @@ export function DayPips({
     <View style={styles.row}>
       {DAYS.map((d, i) => {
         const n = i + 1;
+        const paused = state.partials[n]?.paused;
         const cur = n === currentDay;
         const full = countDone(state, n) === d.exs.length;
         return (
           <Pressable
             key={n}
+            accessibilityLabel={`Day ${n}${paused ? ", sebagian" : ""}`}
             onPress={() => onPick(n)}
             style={[
               styles.pip,
               {
                 backgroundColor: cur ? COLORS.accent : full ? 'rgba(56,189,248,0.14)' : COLORS.card,
-                borderColor: cur ? COLORS.accent : full ? 'rgba(56,189,248,0.35)' : COLORS.hairline,
+                borderColor: cur ? COLORS.accent : paused ? COLORS.load : full ? 'rgba(56,189,248,0.35)' : COLORS.hairline,
               },
             ]}
           >
@@ -40,6 +42,7 @@ export function DayPips({
             >
               {n}
             </Text>
+            {paused && <View style={{position: 'absolute', bottom: 3, width: 10, height: 3, borderRadius: 2, backgroundColor: cur ? COLORS.accentInk : COLORS.load}} />}
           </Pressable>
         );
       })}

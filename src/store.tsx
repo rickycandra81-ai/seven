@@ -3,8 +3,8 @@ import { readBackup, writeBackup } from './backup';
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState as RNAppState } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import { breakdownFor } from './content';
-import { CANON, DAYS, isPerSide } from './data';
+import { finishSession, projected, savePartial, resumeSession, logged } from './sessions';
+import { CANON, DAYS } from './data';
 import {
   autoHeavy,
   busyOther,
@@ -13,7 +13,6 @@ import {
   clearDay,
   clampReps,
   curIdx,
-  E1RM,
   countDone,
   doneOf,
   getLoad,
@@ -48,7 +47,7 @@ import {
   onNotificationTap,
   requestNotificationPermission,
 } from './notifications';
-import { AppState, INITIAL_STATE, SETTINGS, STORAGE_KEY, Tab, WeightUnit } from './types';
+import { AppState, INITIAL_STATE, SETTINGS, STORAGE_KEY, SessionNote, Tab, WeightUnit } from './types';
 
 interface Actions {
   setTab: (tab: Tab) => void;
@@ -66,6 +65,8 @@ interface Actions {
   onLoadBlur: (name: string, valStr: string) => void;
   pick: (exId: string, planned: string, name: string) => void;
   finish: () => void;
+  savePartial: (day: number, note: SessionNote) => void;
+  resume: (day: number) => void;
   dismiss: () => void;
   resetDay: () => void;
   setChartEx: (key: string) => void;
@@ -105,13 +106,21 @@ export function restDone(state: AppState): boolean {
 
 // exactly what gets persisted — and what a backup file carries
 export function saveBlob(state: AppState) {
-  const { day, prog, holdBest, doneDays, weekStart, order, streak, fours, loads, hist, kgHist, skillLv, sessionStart, lastLog, pr } =
+  const { day, prog, holdBest, partials, doneDays, weekStart, order, streak, fours, loads, hist, kgHist, skillLv, sessionStart, lastLog, pr } =
     state;
-  return { day, prog, holdBest, doneDays, weekStart, order, streak, fours, loads, hist, kgHist, skillLv, sessionStart, lastLog, pr };
+  return { day, prog, holdBest, partials, doneDays, weekStart, order, streak, fours, loads, hist, kgHist, skillLv, sessionStart, lastLog, pr };
 }
 
 // loaded data (save or backup) may carry a move on two rows of a day: untangle it
 function tidy(s: AppState): AppState {
+  const partials: AppState['partials'] = {};
+  for (let day = 1; day <= 7; day++) {
+    const m = s.partials?.[day];
+    if (m && typeof m.note === 'string' && Number.isFinite(m.t) && !s.doneDays[day] && logged(s,day)) {
+      partials[day] = { t: m.t, teacher: !!m.teacher, paused: !!m.paused, note: m.note.slice(0,240) };
+    }
+  }
+  s = { ...s, partials };
   const prog = dedupeProg(s);
   return prog === s.prog ? s : { ...s, prog };
 }
@@ -134,6 +143,7 @@ function rollWeek(s: AppState): AppState {
     from = last ? weekStartOf(last) : ws;
   }
   if (from >= ws) return { ...s, weekStart: ws };
+  s = projected(s);
   let prog = s.prog;
   const fours: Record<number, number[]> = {};
   const order: Record<number, number[]> = {};
@@ -150,6 +160,7 @@ function rollWeek(s: AppState): AppState {
     day: 1,
     prog,
     doneDays: {},
+    partials: {},
     fours,
     sessionStart: null,
     open: null,
@@ -202,6 +213,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             order: s.order || {},
             day: s.day || 1,
             prog: s.prog || {},
+            partials: s.partials || {},
             doneDays: s.doneDays || {},
             streak: s.streak || 0,
             fours: s.fours || null,
@@ -229,11 +241,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!hydrated) return;
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(saveBlob(state))).catch(() => {});
+    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(saveBlob(state))).catch(() =>
+      setState((s) => ({ ...s, toast: { name: 'Gagal menyimpan', line: 'PERIKSA RUANG PENYIMPANAN' } }))
+    );
   }, [
     hydrated,
     state.day,
     state.prog,
+    state.partials,
     state.doneDays,
     state.weekStart,
     state.streak,
@@ -398,6 +413,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const withSets: AppState = { ...s0, prog: { ...s0.prog, [exId]: { ...(s0.prog[exId] || {}), sets: next } } };
     const s = afterSet(withSets, exId, day, i, next, cur, need);
     const s2: AppState = s;
+    if (s.partials[day]) {
+      s2.partials = { ...s.partials };
+      if (logged(s,day)) s2.partials[day] = { ...s.partials[day], t: Date.now() };
+      else delete s2.partials[day];
+    }
     if (next >= need) {
       const base = {
         ...s2,
@@ -518,66 +538,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           const s2 = { ...s, prog: { ...s.prog, [exId]: { ...(s.prog[exId] || {}), sub: name === planned ? null : name } } };
           return { ...s2, altsOpen: s2.altsOpen === exId ? null : s2.altsOpen, open: exId };
         }),
-      // finishing a day records the session for the charts and marks the day done.
-      // Nothing is wiped here: the whole week clears on Monday (rollWeek).
-      finish: () =>
-        setState((s) => {
-          const d = s.day;
-          if (s.doneDays[d] || countDone(s, d) < DAYS[d - 1].exs.length) return s;
-          const t = Date.now();
-          let vol = 0;
-          let sets = 0;
-          const kgAdd: [string, number, number][] = [];
-          const mus: Record<string, number> = {};
-          DAYS[d - 1].exs.forEach((e, i) => {
-            const p = P(s, id(d, i));
-            const n = p.sub || e.n;
-            const kg = getLoad(s, n);
-            const k = p.sets || 0;
-            const rs = (p.reps || []).slice(0, k);
-            const ks = p.kgs || [];
-            // volume is the real per-set load x reps, falling back to the row's load;
-            // a per-side machine moves its logged load on both arms
-            let v = 0;
-            for (let j = 0; j < k; j++) v += (ks[j] != null ? ks[j] : kg) * (rs[j] != null ? rs[j] : 1);
-            if (isPerSide(n)) v *= 2;
-            const top = Math.max(kg, ...ks.slice(0, k).filter((x) => x != null));
-            let e1 = 0;
-            for (let j = 0; j < k; j++) {
-              const k2 = ks[j] != null ? ks[j] : kg;
-              const r2 = rs[j];
-              if (k2 > 0 && r2) e1 = Math.max(e1, E1RM(k2, r2));
-            }
-            // set-equivalents per muscle, so the weekly body map has something to show
-            breakdownFor(n, e.g).forEach(([m, pc]) => {
-              mus[m] = Math.round(((mus[m] || 0) + (k * pc) / 100) * 100) / 100;
-            });
-            sets += k;
-            vol += v;
-            if (top > 0) kgAdd.push([n, top, e1]);
-          });
-          const hist = (s.hist || []).concat([{ t, day: d, vol, sets, mus }]).slice(-60);
-          const kgHist = { ...s.kgHist };
-          kgAdd.forEach(([n, kg, e1]) => {
-            const key = CANON(n);
-            const o = kgHist[key] || { n, pts: [] };
-            kgHist[key] = {
-              n,
-              pts: o.pts.concat([(e1 ? [t, kg, e1] : [t, kg]) as [number, number, number]]).slice(-40),
-            };
-          });
-          return {
-            ...s,
-            celebrate: true,
-            hist,
-            kgHist,
-            doneDays: { ...s.doneDays, [d]: true },
-            streak: s.streak + 1,
-            sessionStart: null,
-            repsSel: {},
-            curId: null,
-          };
-        }),
+      savePartial: (day, note) => setState((prev) => {
+        const s = rollWeek(commitTyped(prev));
+        const next = savePartial(s, day, note, Date.now());
+        if (s.restId && !next.restId) disarmRest();
+        return next;
+      }),
+      resume: (day) => setState((s) => resumeSession(rollWeek(s), day)),
+      finish: () => setState((s) => finishSession(rollWeek(s), Date.now())),
       dismiss: () =>
         setState((s) => ({
           ...s,
@@ -591,7 +559,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       resetDay: () =>
         setState((s) => {
           const d = s.day;
-          if (s.doneDays[d]) return s; // a finished day stays logged until Monday
+          if (s.timerId || viewOnly(s, d)) return s;
+          const partials = { ...s.partials };
+          delete partials[d];
           const prog = clearDay(s.prog, d);
           const doneDays = { ...s.doneDays };
           delete doneDays[d];
@@ -601,6 +571,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           return {
             ...s,
             prog,
+            partials,
             doneDays,
             fours,
             open: null,
@@ -697,7 +668,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setState((s) =>
           tidy(rollWeek({
             ...s,
+            ...INITIAL_STATE,
             ...loaded,
+            tab: 'progress',
+            partials: loaded.partials || {},
             loads: migrateLoads(loaded.loads || {}),
             open: null,
             altsOpen: null,

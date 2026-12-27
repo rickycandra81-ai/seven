@@ -20,6 +20,20 @@ const PHOTO_FALLBACK: Record<string, string> = {
   'Incline bench front raise': 'Front_Incline_Dumbbell_Raise',
   Plank: 'Plank',
 };
+// Prefer the correct equipment and posture over approximate name matches.
+Object.assign(GIF_ID, {
+  'Band fly': 'fdb:Cross_Over_-_With_Bands',
+  'Belt squat': 'fdb:Bodyweight_Squat',
+  'Plank': 'fdb:Plank',
+  'Hip thrust': 'fdb:Barbell_Hip_Thrust',
+  'Floor press': 'fdb:Floor_Press',
+  'Dumbbell floor press': 'fdb:Dumbbell_Floor_Press',
+  'Box pistol squat': 'fdb:Single-Leg_High_Box_Squat',
+  'Walking lunge': 'fdb:Bodyweight_Walking_Lunge',
+  'Bench dip': 'fdb:Bench_Dips',
+  'Weighted push-up': 'I4hDWkc',
+});
+
 const FDB = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
 
 export function photoFallback(name: string): { a: string; b: string } | null {

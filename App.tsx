@@ -11,6 +11,7 @@ import { TabBar } from './src/components/TabBar';
 import { DAYS } from './src/data';
 import { nextOpenDay } from './src/logic';
 import { ProgressScreen } from './src/screens/ProgressScreen';
+import { LibraryScreen } from './src/screens/LibraryScreen';
 import { TodayScreen } from './src/screens/TodayScreen';
 import { StoreProvider, useStore } from './src/store';
 import { COLORS } from './src/theme';
@@ -62,7 +63,7 @@ function Shell() {
     <View style={{ flex: 1, paddingTop: insets.top }}>
       <Header onReset={actions.resetDay} />
       <View style={{ flex: 1 }}>
-        {state.tab === 'progress' ? <ProgressScreen /> : <TodayScreen />}
+        {state.tab === 'progress' ? <ProgressScreen /> : state.tab === 'library' ? <LibraryScreen /> : <TodayScreen />}
       </View>
       <View style={{ paddingBottom: Math.max(insets.bottom, 12) }}>
         <TabBar tab={state.tab} onPick={actions.setTab} />

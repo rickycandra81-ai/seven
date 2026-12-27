@@ -9,10 +9,23 @@ export interface ProgEntry {
   doneAt?: number; // when every set was ticked
 }
 
-export type Tab = 'today' | 'progress' | 'lock';
+export type Tab = 'today' | 'library' | 'progress' | 'lock';
 export type WeightUnit = 'kg' | 'lb';
 
+export interface SessionNote {
+  teacher: boolean;
+  note: string;
+}
+export interface PartialDay extends SessionNote {
+  t: number;
+  paused: boolean;
+}
+
 export interface HistEntry {
+  comment?: SessionNote;
+  partial?: boolean;
+  reps?: number;
+  details?: { name: string; values: string[] }[];
   t: number; // Date.now() of the finished session
   day: number;
   vol: number; // kg x reps across the day
@@ -71,6 +84,7 @@ export interface AppState {
   toast: Toast | null; // the PR banner
   pressingId: string | null; // "day-idx-set" being held down
   pressLabel: string; // what the hold-to-undo banner says
+  partials: Record<number, PartialDay>;
   doneDays: Record<number, boolean>;
   weekStart: number | null; // Monday 00:00 of the week the progress belongs to, persisted
   order: Record<number, number[]>; // day -> row indices in the order they are worked, persisted
@@ -110,6 +124,7 @@ export const INITIAL_STATE: AppState = {
   toast: null,
   pressingId: null,
   pressLabel: '',
+  partials: {},
   doneDays: {},
   weekStart: null,
   order: {},

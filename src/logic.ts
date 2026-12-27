@@ -287,7 +287,9 @@ export function canLevelUp(state: AppState, day: number, i: number): boolean {
 // own rep target.
 export function repsVal(state: AppState, exId: string): number {
   const sel = state.repsSel[exId];
-  return sel != null ? sel : SETTINGS.repTarget;
+  const p = P(state, exId);
+  const last = state.partials[Number(exId.split('-')[0])] && p.reps?.[(p.sets || 0) - 1];
+  return sel ?? (last || SETTINGS.repTarget);
 }
 
 export const clampReps = (v: number): number => Math.max(1, Math.min(50, v));
@@ -665,7 +667,7 @@ function weeklyMuscles(state: AppState): Record<string, number> {
     if (h.t >= since && h.mus) Object.keys(h.mus).forEach((m) => add(m, (h.mus as Record<string, number>)[m]));
   });
   const d = state.day;
-  if (!(state.doneDays || {})[d]) {
+  if (!(state.doneDays || {})[d] && !state.partials[d]) {
     DAYS[d - 1].exs.forEach((e, i) => {
       const p = P(state, id(d, i));
       const k = p.sets || 0;
@@ -724,9 +726,11 @@ export function weekStartOf(t: number): number {
 // finished, or while another day has sets logged and is not finished yet.
 // Returns why (for the banner), or '' when the day can be worked.
 export function viewOnly(state: AppState, day: number): string {
+  if (state.partials[day]?.paused) return 'SESI TERSIMPAN';
+  if (state.timerId && !state.timerId.startsWith(day + '-')) return 'TIMER ACTIVE';
   if ((state.doneDays || {})[day]) return `DAY ${day} DONE`;
   for (let d = 1; d <= 7; d++) {
-    if (d === day || (state.doneDays || {})[d]) continue;
+    if (d === day || (state.doneDays || {})[d] || state.partials[d]?.paused) continue;
     if (DAYS[d - 1].exs.some((_, i) => (P(state, id(d, i)).sets || 0) > 0)) return `DAY ${d} IN PROGRESS`;
   }
   return '';

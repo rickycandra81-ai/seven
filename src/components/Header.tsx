@@ -1,6 +1,6 @@
 import React from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
-import { pace } from '../logic';
+import { pace, viewOnly } from '../logic';
 import { restDone, restRemaining, useStore } from '../store';
 import { COLORS, FONT, fmtTime } from '../theme';
 
@@ -12,7 +12,7 @@ export function Header({ onReset }: { onReset: () => void }) {
   const paceColor = sess.state === 'over' ? COLORS.danger : sess.state === 'behind' ? COLORS.warn : COLORS.paperDim;
   // a finished day can't be reset (Monday clears it); an open one asks first,
   // since the button sits where a thumb lands by accident mid-set
-  const canReset = !state.doneDays[state.day];
+  const canReset = state.tab === 'today' && !viewOnly(state, state.day) && !state.timerId;
   const confirmReset = () =>
     Alert.alert(`Reset Day ${state.day}?`, 'All ticks on this day are cleared.', [
       { text: 'Cancel', style: 'cancel' },
@@ -26,7 +26,7 @@ export function Header({ onReset }: { onReset: () => void }) {
           <View style={styles.dot} />
           <Text style={styles.title}>SEVEN</Text>
         </View>
-        {sess.show && (
+        {sess.show && !resting && (
           <View style={styles.sessChip}>
             <Text style={styles.sessClock}>{sess.clock}</Text>
             <Text style={[styles.sessShort, { color: paceColor }]}>{sess.short}</Text>

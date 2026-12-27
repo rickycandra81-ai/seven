@@ -65,7 +65,9 @@ jobs:
       # a type error is cheaper to find here than after a 15-minute native build
       - name: Type-check
         if: inputs.preview_run == ''
-        run: npx tsc --noEmit
+        run: |
+          npx tsc --noEmit
+          node tests/seven.cjs
 
       # the run number is the build number: Android needs versionCode to grow
       # for an update to install over the old one, and the app compares it with

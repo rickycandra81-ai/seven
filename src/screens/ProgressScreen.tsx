@@ -3,6 +3,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polyline } from 'react-native-svg';
 import { BodyLegend, BodyMap } from '../components/BodyMap';
 import { UpdateCard } from '../components/UpdateCard';
+import { SessionHistory } from '../components/PartialWorkout';
+import { projected } from '../sessions';
 import { DAYS } from '../data';
 import {
   CHART_H,
@@ -20,7 +22,8 @@ import { useStore } from '../store';
 import { COLORS, FONT } from '../theme';
 
 export function ProgressScreen() {
-  const { state, actions } = useStore();
+  const { state: raw, actions } = useStore();
+  const state = projected(raw);
   const bars = volBars(state);
   const keys = kgKeys(state);
   const sel = keys.indexOf(state.chartEx || '') !== -1 ? (state.chartEx as string) : keys[0];
@@ -39,6 +42,7 @@ export function ProgressScreen() {
         <Stat label="SETS THIS CYCLE" value={String(setsTotal(state))} />
       </View>
 
+      <SessionHistory history={state.hist} />
       <Card label="VOLUME PER SESSION · KG × REPS">
         {bars.length > 0 ? (
           <>
@@ -69,7 +73,7 @@ export function ProgressScreen() {
             </View>
           </>
         ) : (
-          <Text style={styles.empty}>Finish a day to start the chart.</Text>
+          <Text style={styles.empty}>Save a partial session or finish a day to start the chart.</Text>
         )}
       </Card>
 
@@ -93,7 +97,7 @@ export function ProgressScreen() {
         </View>
 
         {keys.length === 0 ? (
-          <Text style={styles.empty}>Each exercise gets a line once you finish a day with its weight logged.</Text>
+          <Text style={styles.empty}>Each exercise gets a line once you save a session with its weight logged.</Text>
         ) : (
           <>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 14 }}>

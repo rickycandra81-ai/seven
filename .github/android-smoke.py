@@ -1,6 +1,9 @@
 """Exercise the installed Seven release with Android's built-in input tools."""
 
+import csv
 import io
+import re
+import xml.etree.ElementTree as ET
 import subprocess
 import sys
 import time
@@ -53,6 +56,34 @@ def wait_button(label, enabled, *, name, timeout=18):
     raise AssertionError(f"Expected {label}, enabled={enabled}. OCR read: {text}; bright={bright}.")
 
 
+def control(label, name, word):
+    """Prefer accessible names. During a running clock Android may never report idle."""
+    time.sleep(.65)
+    capture(name)
+    xml = "/sdcard/seven-smoke.xml"
+    try:
+        dump = adb("shell", "uiautomator", "dump", xml)
+        if "dumped" in dump:
+            for node in ET.fromstring(adb("exec-out", "cat", xml, binary=True)).iter("node"):
+                if label in (node.get("text"), node.get("content-desc")):
+                    left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
+                    if right > left and bottom > top:
+                        return ((left + right)//2, (top + bottom)//2)
+    except (ET.ParseError, subprocess.SubprocessError):
+        pass
+    screen = Image.open(OUTPUT / f"{name}.png").convert("L")
+    for bitmap in (ImageOps.invert(screen), screen):
+        buf = io.BytesIO()
+        bitmap.save(buf, format="PNG")
+        result = subprocess.run(["tesseract", "stdin", "stdout", "--psm", "11", "tsv"],
+                                input=buf.getvalue(), capture_output=True, check=True, timeout=20)
+        lines = result.stdout.decode().splitlines()
+        for row in csv.DictReader(lines, delimiter="\t", quoting=csv.QUOTE_NONE):
+            if row["text"] and row["text"].casefold().strip(".:+") == word.casefold():
+                return (int(row["left"]) + int(row["width"])//2, int(row["top"]) + int(row["height"])//2)
+    raise AssertionError(f"{name}: missing {label}")
+
+
 def main():
     OUTPUT.mkdir(exist_ok=True)
     adb("shell", "cmd", "uimode", "night", "yes")
@@ -70,6 +101,20 @@ def main():
         adb("shell", "am", "force-stop", PACKAGE)
         adb("shell", "am", "start", "-W", "-n", ACTIVITY)
         wait_button("Log set 3", True, name="05-restored", timeout=45)
+        click(control("LATIHAN", "06-active", "latihan"))
+        click(control("Shoulder · Bahu", "07-library", "bahu"))
+        click(control("Shoulder press", "08-shoulder", "press"))
+        control("Otot sasaran", "09-guide", "sasaran")
+        click(control("Tutup", "10-demo", "tutup"))
+        click(control("TODAY", "11-library-return", "today"))
+        wait_button("Log set 3", True, name="12-untouched")
+        click(control("Simpan sebagian", "13-save", "sebagian"))
+        click(control("Ngajar teman", "14-note", "ngajar"))
+        click(control("Simpan & lihat progres", "15-teaching", "lihat"))
+        control("Buka Hari 2", "16-saved", "buka")
+        click(control("Lanjut Hari 1", "17-resume", "lanjut"))
+        wait_button("Log set 3", True, name="18-resumed")
+        print("Verified guide during workout, partial save, teaching note and resume at set 3.")
         print("Verified dark mode, set logging, rest gate and saved progress on Android.")
     finally:
         capture("last-screen")

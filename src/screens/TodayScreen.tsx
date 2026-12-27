@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Dimensions, Easing, PanResponder, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { PartialControls } from '../components/PartialWorkout';
 import { DayPips } from '../components/DayPips';
 import { ExerciseCard } from '../components/ExerciseCard';
 import { ExerciseStrip } from '../components/ExerciseStrip';
@@ -171,6 +172,7 @@ export function TodayScreen() {
         </View>
 
         <View style={{ gap: 8, marginTop: 14 }}>
+          <PartialControls />
           <View style={{ flexDirection: 'row', gap: 3 }}>
             {Array.from({ length: total }, (_, j) => (
               <View
